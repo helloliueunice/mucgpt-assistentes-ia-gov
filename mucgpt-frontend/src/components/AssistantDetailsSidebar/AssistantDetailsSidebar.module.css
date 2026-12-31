@@ -1,0 +1,212 @@
+.drawer {
+    flex-shrink: 0;
+    z-index: 2;
+    align-self: stretch;
+    min-width: var(--assistantDetailsDrawerWidth);
+    max-width: var(--assistantDetailsDrawerWidth);
+}
+
+.startChatButton {
+    flex-grow: 1;
+    min-width: 0;
+    max-width: none;
+}
+
+.sidebarTitle {
+    width: 100%;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.drawerBody {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacingVerticalXXL);
+}
+
+.drawerBody > * {
+    flex-shrink: 0;
+}
+
+.loadingContainer {
+    min-height: 260px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacingVerticalM);
+}
+
+.groupContent {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacingVerticalL);
+    min-width: 0;
+}
+
+.group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacingVerticalS);
+    min-width: 0;
+}
+
+.groupTitle {
+    margin: 0;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacingVerticalS);
+    min-width: 0;
+}
+
+.fieldHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacingHorizontalS);
+}
+
+.fieldLabel {
+    margin: 0;
+    color: var(--colorNeutralForeground2);
+}
+
+.markdownContent {
+    min-width: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.markdownContent > :first-child {
+    margin-top: 0;
+}
+
+.markdownContent > :last-child {
+    margin-bottom: 0;
+}
+
+.expandable {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacingVerticalS);
+    min-width: 0;
+}
+
+.expandableContent {
+    align-self: stretch;
+    min-width: 0;
+}
+
+/* Collapsed previews end on a full body line; the toggle reveals the rest. */
+.descriptionCollapsed {
+    max-height: calc(4 * var(--lineHeightBase300));
+    overflow: hidden;
+}
+
+.systemPromptCollapsed {
+    max-height: calc(5 * var(--lineHeightBase300));
+    overflow: hidden;
+}
+
+.systemPrompt {
+    padding: var(--spacingVerticalS) var(--spacingHorizontalM);
+    border-radius: var(--borderRadiusMedium);
+    background-color: var(--colorNeutralBackground2);
+}
+
+.detailsList {
+    margin: 0;
+}
+
+.detailsRow {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--spacingVerticalXXS) var(--spacingHorizontalL);
+    padding: var(--spacingVerticalXS) 0;
+}
+
+.detailsRow:first-child {
+    padding-top: 0;
+}
+
+.detailsRow:last-child {
+    padding-bottom: 0;
+}
+
+.detailsRow dt {
+    color: var(--colorNeutralForeground2);
+}
+
+.detailsRow dd {
+    min-width: 0;
+    margin: 0 0 0 auto;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.textList,
+.chipList {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.textList {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacingVerticalXS);
+}
+
+.textListItem {
+    overflow-wrap: anywhere;
+}
+
+.auditEvent {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacingVerticalXXS);
+    overflow-wrap: anywhere;
+}
+
+.auditReason {
+    color: var(--colorNeutralForeground2);
+}
+
+/* Spacing comes from the list gap; this overrides the global list item margin. */
+.textList .textListItem,
+.chipList .chipItem {
+    margin: 0;
+}
+
+.chipList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacingVerticalXS) var(--spacingHorizontalXS);
+}
+
+.infoLinkRow {
+    display: flex;
+    align-items: center;
+    gap: var(--spacingHorizontalS);
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 1200px) {
+    .drawer {
+        min-width: var(--assistantDetailsDrawerCompactWidth);
+        max-width: var(--assistantDetailsDrawerCompactWidth);
+    }
+}
+
+@media (max-width: 600px) {
+    .drawer {
+        min-width: 100%;
+        max-width: 100%;
+    }
+}

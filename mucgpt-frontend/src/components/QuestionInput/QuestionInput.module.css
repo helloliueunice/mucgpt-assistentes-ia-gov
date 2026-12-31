@@ -1,0 +1,104 @@
+.questionInputWrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    width: 100%;
+    max-width: var(--chatContentWidth, min(60%, 1000px));
+    margin-inline: auto;
+    min-width: 0;
+}
+
+@media (max-width: 1200px) {
+    .questionInputWrapper {
+        max-width: var(--chatContentWidth, min(80%, 1000px));
+    }
+}
+
+.composer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacingVerticalXS);
+    margin-bottom: var(--spacingVerticalS);
+    padding: var(--spacingVerticalS) var(--spacingHorizontalS);
+    border: var(--strokeWidthThin) solid var(--colorNeutralStroke3);
+    border-radius: var(--borderRadiusXLarge);
+    background: var(--colorNeutralBackground1);
+    transition: border-color var(--durationFaster) var(--curveEasyEase);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .composer {
+        transition: none;
+    }
+}
+
+.composer:hover {
+    border-color: var(--colorNeutralStroke2);
+}
+
+.composer:focus-within {
+    border-color: var(--colorNeutralStroke1);
+}
+
+.dragActive {
+    border-style: dashed;
+    border-color: var(--colorBrandStroke1);
+    background: var(--colorBrandBackground2);
+}
+
+.input {
+    display: block;
+    width: 100%;
+    max-height: calc(8 * var(--lineHeightBase400) + 2 * var(--spacingVerticalXS));
+    margin: 0;
+    padding: var(--spacingVerticalXS) var(--spacingHorizontalSNudge);
+    box-sizing: border-box;
+    overflow-y: auto;
+    border: none;
+    outline: none;
+    resize: none;
+    background: transparent;
+    color: var(--colorNeutralForeground1);
+    font-family: var(--fontFamilyBase);
+    font-size: var(--fontSizeBase400);
+    font-weight: var(--fontWeightRegular);
+    line-height: var(--lineHeightBase400);
+}
+
+.input::placeholder {
+    overflow: hidden;
+    color: var(--colorNeutralForeground4);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    opacity: 1;
+}
+
+.input:disabled {
+    color: var(--colorNeutralForegroundDisabled);
+    cursor: not-allowed;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: var(--spacingHorizontalXS);
+}
+
+.spacer {
+    flex: 1;
+}
+
+.sendBlockedReason {
+    padding-inline: var(--spacingHorizontalSNudge);
+    color: var(--colorNeutralForeground3);
+}
+
+.disclaimer {
+    padding: 0 4px;
+}
+
+@media (max-width: 768px) {
+    .questionInputWrapper {
+        max-width: var(--chatContentWidth, min(90%, 1000px));
+    }
+}

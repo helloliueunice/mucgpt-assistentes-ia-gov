@@ -1,0 +1,170 @@
+.root {
+    /* Structural dimensions shared with the desktop shell. */
+    --sidebar-icon-size: 40px;
+    --sidebar-content-width: calc(var(--appSidebarExpandedWidth) - 2 * var(--spacingHorizontalM));
+    --sidebar-label-width: calc(var(--sidebar-content-width) - var(--sidebar-icon-size));
+
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    height: 100%;
+    min-height: 0;
+    width: 100%;
+    min-width: 0;
+    background-color: var(--colorNeutralBackground2);
+}
+
+.rootMobile {
+    --sidebar-content-width: calc(min(var(--appSidebarMobileMaxWidth), 100vw) - 2 * var(--spacingHorizontalM));
+}
+
+.body {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacingVerticalM);
+    flex: 1;
+    height: 100%;
+    min-height: 0;
+    padding: var(--spacingVerticalM) var(--spacingHorizontalM) var(--spacingVerticalS);
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Empty rail space can expand navigation; native controls keep their actions. */
+.bodyExpandable {
+    cursor: ew-resize;
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacingVerticalS);
+    flex: 1;
+    min-height: 0;
+}
+
+.brandHeader {
+    position: relative;
+    width: 100%;
+    flex-shrink: 0;
+}
+
+.brandButton {
+    --sidebar-label-width: calc(var(--sidebar-content-width) - var(--sidebar-icon-size) - var(--spacingHorizontalXXL));
+}
+
+.brandLogo {
+    width: var(--spacingHorizontalXXL);
+    height: var(--spacingVerticalXXL);
+    object-fit: contain;
+}
+
+.brandTitle {
+    font-family: "Montserrat", var(--fontFamilyBase);
+    font-weight: var(--fontWeightBold);
+    color: var(--colorNeutralForeground1);
+}
+
+.topCollapseButton[class] {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+}
+
+.topCollapseButtonHidden {
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.expandButton[class] {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* Extends dividers across the body padding to the sidebar edges. */
+.edgeDivider[class] {
+    width: auto;
+    margin-inline: calc(-1 * var(--spacingHorizontalM));
+}
+
+.navGroup {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    gap: var(--spacingVerticalXXS);
+    width: 100%;
+}
+
+.navButton {
+    --sidebar-control-height: var(--spacingVerticalXXXL);
+    --sidebar-label-padding: var(--spacingVerticalSNudge);
+
+    position: relative;
+}
+
+.navLabel {
+    font-weight: var(--fontWeightRegular);
+}
+
+.navButton[aria-current="page"] {
+    background-color: var(--colorSubtleBackgroundPressed);
+}
+
+.secondaryGroup,
+.footerSection {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.secondaryGroup[hidden] {
+    display: none;
+}
+
+.secondaryGroup {
+    flex: 1;
+    min-height: 0;
+    gap: var(--spacingVerticalSNudge);
+    padding-top: var(--spacingVerticalS);
+}
+
+.footerSection {
+    gap: var(--spacingVerticalS);
+}
+
+.secondarySection {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.secondaryPanelContent {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--spacingVerticalM);
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    text-align: left;
+    width: 100%;
+}
+
+.secondaryPanelContent > * {
+    width: 100%;
+    max-width: 100%;
+}
+
+.footer {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacingVerticalS);
+    flex-shrink: 0;
+    width: 100%;
+}

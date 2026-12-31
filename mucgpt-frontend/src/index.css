@@ -1,0 +1,37 @@
+* {
+    box-sizing: border-box;
+    scrollbar-color: var(--colorNeutralStroke1) transparent;
+    scrollbar-width: thin;
+}
+
+:root {
+    --assistantDetailsDrawerWidth: 400px;
+    --assistantDetailsDrawerCompactWidth: 320px;
+    --pageContentMaxWidth: 1180px;
+    --readableContentWidth: 820px;
+    --fontFamilyBase:
+        "Segoe UI", -apple-system, BlinkMacSystemFont, "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+}
+
+html,
+body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-family: var(--fontFamilyBase);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+    height: 100%;
+}
+
+/* Prevent text selection / cursor flicker while dragging the assistant preview divider. */
+body.resizing-preview {
+    cursor: col-resize;
+    user-select: none;
+}

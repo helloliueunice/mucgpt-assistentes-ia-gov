@@ -1,0 +1,73 @@
+exclude: "^tests/snapshots/"
+# .pre-commit-config.yaml
+default_language_version:
+  python: python3.12
+  node: "24"
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      # Simply check whether files parse as valid python.
+      - id: check-ast
+      - id:
+          check-json
+          # Attempts to load all json files to verify syntax.
+      # Compose uses the custom !reset/!override merge tags, which generic YAML
+      # parsing (check-yaml/PyYAML) does not understand. Validate these files
+      # with Compose.
+      - id: check-yaml
+        exclude: ^e2e/stack/docker-compose\.(e2e|ci)\.yml$
+      - id: end-of-file-fixer
+      - id:
+          trailing-whitespace
+          # Attempts to load all yaml files to verify syntax.
+      - id:
+          detect-private-key
+          # Checks for the existence of private keys.
+      - id:
+          pretty-format-json
+          # Checks that all your JSON files are pretty. "Pretty" here means that keys are sorted and indented.
+        args: [--autofix, --no-ensure-ascii]
+        files: ^mucgpt-core-service/
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    # Ruff version.
+    rev: v0.9.10
+    hooks:
+      # Run the linter.
+      - id: ruff
+        types_or: [python, pyi, jupyter]
+        args: [--fix]
+      - id: ruff-format
+        # Run the formatter.
+        types_or: [python, pyi, jupyter]
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.24.0
+    hooks:
+      - id: gitleaks
+        language_version: 1.23.6
+  - repo: local
+    hooks:
+      - id: ty-core-service
+        name: Type check core service
+        entry: uv --directory mucgpt-core-service run ty check
+        language: system
+        pass_filenames: false
+        files: ^mucgpt-core-service/(.*\.py|pyproject\.toml|uv\.lock)$
+      - id: ty-assistant-service
+        name: Type check assistant service
+        entry: uv --directory mucgpt-assistant-service run ty check
+        language: system
+        pass_filenames: false
+        files: ^mucgpt-assistant-service/(.*\.py|pyproject\.toml|uv\.lock)$
+      - id: ty-e2e-mock-llm
+        name: Type check E2E mock LLM
+        entry: uv --directory e2e/stack/mock-llm run ty check
+        language: system
+        pass_filenames: false
+        files: ^e2e/stack/mock-llm/(.*\.py|pyproject\.toml|uv\.lock)$
+      - id: prettier
+        name: Run frontend fix
+        entry: npm --prefix mucgpt-frontend run fix
+        language: system
+        pass_filenames: false
+        files: ^mucgpt-frontend/src/

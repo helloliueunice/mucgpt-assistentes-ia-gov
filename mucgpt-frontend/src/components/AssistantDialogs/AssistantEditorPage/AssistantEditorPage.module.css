@@ -1,0 +1,504 @@
+.page {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    width: 100%;
+    background-color: var(--colorNeutralBackground1);
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+/* Two-pane split: form on the left, preview chat on the right. */
+.splitLayout {
+    position: relative;
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    overflow: hidden;
+}
+
+.formPane {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    width: calc(100% - var(--previewPercent, 35%));
+    height: 100%;
+    overflow-y: auto;
+}
+
+/* Inside the split, the page-level header divider is redundant next to the form. */
+.formPane .header {
+    border-bottom: none;
+}
+
+.splitLayoutCollapsed .formPane {
+    width: 100%;
+}
+
+/* Floating button to bring the preview back when collapsed. */
+.previewExpandButton {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 3;
+    box-shadow: var(--shadow8);
+}
+
+.previewPane {
+    min-width: 0;
+    width: var(--previewPercent, 35%);
+    height: 100%;
+    border-left: 1px solid var(--colorNeutralStroke2);
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.previewDivider {
+    flex: 0 0 6px;
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: col-resize;
+    background-color: var(--colorNeutralBackground3);
+    border: none;
+    padding: 0;
+}
+
+.previewDivider:hover,
+.previewDivider:focus-visible {
+    background-color: var(--colorBrandBackground2);
+    outline: none;
+}
+
+.previewDividerHandle {
+    width: 2px;
+    height: 32px;
+    border-radius: var(--borderRadiusCircular);
+    background-color: var(--colorNeutralStroke1);
+}
+
+.previewDivider:hover .previewDividerHandle,
+.previewDivider:focus-visible .previewDividerHandle {
+    background-color: var(--colorBrandForeground1);
+}
+
+/* Below this width the preview chat is hidden entirely: a live chat next to the
+   form does not fit a narrow screen, so only the full-width form is shown. */
+@media (max-width: 900px) {
+    .splitLayout {
+        flex: 0 0 auto;
+        overflow: visible;
+    }
+
+    .formPane {
+        width: 100%;
+        height: auto;
+        overflow-y: visible;
+    }
+
+    .previewPane,
+    .previewDivider,
+    .previewExpandButton {
+        display: none;
+    }
+}
+
+.header {
+    background-color: var(--colorNeutralBackground1);
+    border-bottom: 1px solid var(--colorNeutralStroke2);
+    position: static;
+}
+
+.headerNoDivider {
+    border-bottom: 0;
+}
+
+.headerNoDivider .headerContent {
+    justify-content: flex-end;
+}
+
+.headerContent {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    max-width: 1060px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 24px 32px 0px;
+    box-sizing: border-box;
+}
+
+.headerLeft {
+    display: flex;
+    align-items: flex-start;
+    min-width: 0;
+}
+
+.headerText {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.headerTitleRow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.headerIcon {
+    width: 22px;
+    height: 22px;
+    color: var(--colorNeutralForeground2);
+    flex-shrink: 0;
+}
+
+.headerTitle {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--colorNeutralForeground1);
+    line-height: 1.2;
+    letter-spacing: 0;
+}
+
+.headerDescription {
+    margin: 0;
+    max-width: 80ch;
+    color: var(--colorNeutralForeground2);
+    font-size: var(--fontSizeBase300);
+    line-height: 1.45;
+}
+
+.body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 16px 32px 30px;
+    max-width: 1060px;
+    margin: 0 auto;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.bodyWithActions {
+    padding-bottom: 32px;
+}
+
+.builderLayout {
+    width: 100%;
+}
+
+.builderMain {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    width: 100%;
+    min-width: 0;
+}
+
+.stickyActionBar {
+    position: sticky;
+    bottom: 0;
+    flex-shrink: 0;
+    z-index: 2;
+    background-color: var(--colorNeutralBackground1);
+    border-top: 1px solid var(--colorNeutralStroke2);
+}
+
+.actionBarContent {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 18px;
+    max-width: 1060px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 12px 32px;
+    box-sizing: border-box;
+}
+
+.actionStatus {
+    justify-self: start;
+    min-width: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 24px;
+    max-width: 100%;
+    padding: 2px 9px;
+    box-sizing: border-box;
+    border: 1px solid var(--colorNeutralStroke1);
+    border-radius: var(--borderRadiusCircular);
+    background-color: var(--colorNeutralBackground3);
+    color: var(--colorNeutralForeground2);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+.actionStatus::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: var(--borderRadiusCircular);
+    background-color: currentColor;
+    flex-shrink: 0;
+}
+
+.actionStatus[data-tone="warning"] {
+    border-color: var(--colorStatusWarningBorder1);
+    background-color: var(--colorStatusWarningBackground1);
+    color: var(--colorStatusWarningForeground1);
+}
+
+.actionStatus[data-tone="success"] {
+    border-color: var(--colorStatusSuccessBorder1);
+    background-color: var(--colorStatusSuccessBackground1);
+    color: var(--colorStatusSuccessForeground1);
+}
+
+.pendingReviewAction {
+    min-width: 0;
+    margin: 0;
+}
+
+.pendingReviewAction :global(.fui-MessageBarBody) {
+    line-height: 1.35;
+}
+
+.actionButtonGroup {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.primaryActionButton {
+    min-height: 40px;
+    border-radius: var(--borderRadiusMedium) !important;
+}
+
+.sectionCard {
+    background-color: var(--colorNeutralBackground1);
+    border: 1px solid var(--colorNeutralStroke2);
+    border-radius: var(--borderRadiusLarge);
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    box-shadow: none;
+}
+
+.sectionBasic {
+    order: 1;
+}
+
+.sectionInstructions {
+    order: 2;
+}
+
+.sectionBehaviour {
+    order: 3;
+}
+
+.sectionConversationOptions {
+    order: 4;
+}
+
+.sectionTools {
+    order: 5;
+}
+
+.sectionAccess {
+    order: 6;
+}
+
+.sectionReview {
+    order: 7;
+}
+
+.sectionAccordion,
+.sectionAccordionItem {
+    width: 100%;
+}
+
+.sectionHeader {
+    width: 100%;
+    border-radius: var(--borderRadiusMedium);
+    color: var(--colorNeutralForeground1);
+}
+
+.sectionHeader :global(.fui-AccordionHeader__button) {
+    padding: 0;
+    min-height: 24px;
+    color: inherit;
+    background-color: var(--colorNeutralBackground1) !important;
+}
+
+.sectionHeader :global(.fui-AccordionHeader__button):hover,
+.sectionHeader :global(.fui-AccordionHeader__button):active,
+.sectionHeader :global(.fui-AccordionHeader__button):focus {
+    background-color: var(--colorNeutralBackground1) !important;
+}
+
+.sectionHeader :global(.fui-AccordionHeader__expandIcon) {
+    width: 22px;
+    height: 22px;
+    border-radius: var(--borderRadiusSmall);
+    color: var(--colorNeutralForeground3);
+    background-color: var(--colorNeutralBackground1);
+    margin-left: auto;
+}
+
+.sectionHeader :global(.fui-AccordionHeader__button):hover :global(.fui-AccordionHeader__expandIcon),
+.sectionHeader :global(.fui-AccordionHeader__button):active :global(.fui-AccordionHeader__expandIcon),
+.sectionHeader :global(.fui-AccordionHeader__button):focus :global(.fui-AccordionHeader__expandIcon) {
+    color: var(--colorNeutralForeground1);
+    background-color: var(--colorNeutralBackground1);
+}
+
+.sectionTitleGroup {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    padding-right: 12px;
+}
+
+.sectionIcon {
+    width: 22px;
+    height: 22px;
+    border-radius: var(--borderRadiusMedium);
+    color: var(--colorNeutralForeground2);
+    background-color: transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.sectionIcon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.sectionTitle {
+    color: var(--colorNeutralForeground1);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.sectionPanel {
+    box-sizing: border-box;
+    margin-top: 16px !important;
+    padding-inline-start: 20px;
+}
+
+.sectionContent {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.sectionContent :global(.fui-Textarea),
+.sectionContent :global(.fui-Input),
+.sectionContent :global(.fui-Dropdown) {
+    background-color: var(--colorNeutralBackground3);
+    border-color: var(--colorNeutralStroke1);
+}
+
+.formField {
+    gap: 4px;
+}
+
+.fieldDescription {
+    width: 100%;
+    margin: -2px 0 8px 0;
+    color: var(--colorNeutralForeground2);
+    line-height: 1.4;
+}
+
+.formField :global(.fui-Label) {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.formField :global(textarea) {
+    line-height: 1.45;
+}
+
+@media (max-width: 760px) {
+    .headerContent {
+        padding: 20px;
+    }
+
+    .body {
+        padding: 20px;
+    }
+
+    .bodyWithActions {
+        padding-bottom: 32px;
+    }
+
+    .builderMain {
+        gap: 18px;
+    }
+
+    .sectionCard {
+        padding: 18px;
+    }
+
+    .sectionPanel {
+        margin-top: 24px;
+    }
+
+    .actionBarContent {
+        padding: 12px 20px;
+    }
+}
+
+@media (max-width: 520px) {
+    .headerLeft {
+        width: 100%;
+    }
+
+    .headerTitle {
+        font-size: 24px;
+    }
+
+    .actionBarContent {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .pendingReviewAction {
+        width: 100%;
+    }
+
+    .actionStatus {
+        justify-content: center;
+        justify-self: center;
+    }
+
+    .actionButtonGroup {
+        width: 100%;
+    }
+
+    .actionButtonGroup :global(.fui-Button) {
+        flex: 1 1 0;
+    }
+
+    .sectionPanel {
+        padding-inline-start: 0;
+    }
+}

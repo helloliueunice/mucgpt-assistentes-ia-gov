@@ -1,0 +1,429 @@
+.tutorial {
+    max-width: 100%;
+}
+
+/* Content Sections */
+.introSection,
+.featuresSection,
+.stepsSection,
+.exampleSection,
+.tipsSection {
+    margin-bottom: 32px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--colorNeutralStroke1);
+}
+
+.introSection:last-child,
+.featuresSection:last-child,
+.stepsSection:last-child,
+.exampleSection:last-child,
+.tipsSection:last-child {
+    border-bottom: none;
+}
+
+.sectionTitle {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.sectionIcon {
+    color: var(--colorNeutralForeground1);
+    flex-shrink: 0;
+    font-size: 20px;
+}
+
+.sectionTitleText {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--colorNeutralForeground1);
+}
+
+.description {
+    line-height: 1.6;
+    margin-bottom: 16px;
+    color: var(--colorNeutralForeground1);
+}
+
+/* Features Section */
+.featureGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.featureCard {
+    text-align: left;
+    overflow: hidden;
+    height: auto;
+    min-height: 120px;
+    border-radius: 8px;
+    text-decoration: none;
+    opacity: 0.9;
+    background: var(--colorNeutralBackground1);
+    border: 1px solid var(--colorNeutralStroke1);
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+    transition: all 0.2s ease;
+    cursor: default;
+}
+
+.featureCard:hover {
+    opacity: 1;
+    outline: 2px solid var(--colorBrandBackground);
+    border-color: var(--colorBrandBackground);
+    background: var(--colorNeutralBackground1);
+    transform: translateY(-2px);
+}
+
+.featureIcon {
+    font-size: 24px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    background: var(--colorNeutralBackground1);
+    color: var(--colorNeutralForeground1);
+    margin-bottom: 12px;
+}
+
+/* Steps Section */
+.stepNavigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px 0;
+    padding: 16px;
+    border: 1px solid var(--colorNeutralStroke1);
+    border-radius: 6px;
+    background: var(--colorNeutralBackground1);
+}
+
+.stepContent {
+    margin: 20px 0;
+}
+
+.stepCard {
+    padding: 16px;
+    background: var(--colorNeutralBackground1);
+}
+
+.stepNumber {
+    width: 32px;
+    height: 32px;
+    color: var(--colorNeutralForegroundOnBrand);
+    background: var(--colorBrandBackground);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 16px;
+    border-radius: 4px;
+}
+
+.stepDescription {
+    margin-top: 16px;
+}
+
+.examplePrompt {
+    background: var(--colorNeutralBackground1);
+    padding: 12px;
+    border-radius: 6px;
+    font-family: var(--fontFamilyMonospace);
+    margin: 16px 0;
+    border-left: 4px solid var(--colorBrandBackground);
+    font-weight: 500;
+}
+
+.stepList {
+    margin: 16px 0;
+    padding-left: 20px;
+}
+
+.stepList li {
+    margin: 8px 0;
+    color: var(--colorNeutralForeground1);
+    line-height: 1.6;
+}
+
+.featureList {
+    display: grid;
+    gap: 12px;
+    margin: 16px 0;
+}
+
+.featureItem {
+    padding: 12px;
+    background: var(--colorNeutralBackground1);
+    border-radius: 6px;
+    border-left: 4px solid var(--colorBrandBackground);
+}
+
+.exportOptions {
+    display: grid;
+    gap: 12px;
+    margin: 16px 0;
+}
+
+.exportOption {
+    padding: 12px;
+    background: var(--colorNeutralBackground1);
+    border-radius: 6px;
+    border: 1px solid var(--colorNeutralStroke1);
+}
+
+/* Example Section */
+.exampleContainer {
+    margin: 24px 0;
+    overflow: hidden;
+}
+
+/* Technical Details */
+.accordionHeader {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.technicalContent {
+    padding: 16px 0;
+}
+
+.subsectionTitle {
+    margin-top: 20px;
+    margin-bottom: 12px;
+}
+
+.markdownFeatures {
+    margin: 16px 0;
+    padding-left: 20px;
+}
+
+.markdownFeatures li {
+    margin: 8px 0;
+    color: var(--colorNeutralForeground1);
+    line-height: 1.6;
+}
+
+.markdownDescription {
+    margin: 16px 0;
+}
+
+.markdownDescription pre {
+    background: var(--colorNeutralBackground1);
+    border-radius: 6px;
+    padding: 12px;
+    overflow-x: auto;
+    border: 1px solid var(--colorNeutralStroke1);
+}
+
+.markdownDescription code {
+    font-family: var(--fontFamilyMonospace);
+    font-size: var(--fontSizeBase300);
+}
+
+/* Tips Section */
+.tipsGrid {
+    display: grid;
+    gap: 16px;
+    margin-top: 16px;
+}
+
+/* Tips container */
+.tipsContainer {
+    margin: 20px 0;
+}
+
+.tipItem {
+    margin-bottom: 16px;
+    padding: 16px;
+    background: var(--colorNeutralBackground1);
+    border: 1px solid var(--colorNeutralStroke1);
+    border-radius: 8px;
+}
+
+.tipItem strong {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--colorNeutralForeground1);
+}
+
+.tipItem p {
+    margin: 0;
+    line-height: 1.5;
+    color: var(--colorNeutralForeground1);
+}
+
+.tutorialIcon {
+    opacity: 0.5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    font-size: 24px;
+    border-radius: 6px;
+    background: var(--colorNeutralBackground1);
+    color: var(--colorNeutralForeground1);
+    margin-bottom: 12px;
+}
+
+/* Buttons */
+.buttonsContainer {
+    padding: 20px;
+    text-align: center;
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+.buttonsContainerSingle {
+    padding: 20px;
+    text-align: center;
+}
+
+.button {
+    padding: 12px 24px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.button:hover {
+    transform: translateY(-1px);
+}
+
+.button:active {
+    transform: translateY(0);
+}
+
+.hideButton {
+    background: var(--colorNeutralBackground1);
+    color: var(--colorNeutralForeground1);
+    border: 1px solid var(--colorNeutralStroke1);
+}
+
+.hideButton:hover {
+    background: var(--colorNeutralBackground1);
+    border-color: var(--colorNeutralStroke1);
+}
+
+.showButton {
+    background: var(--colorBrandBackground);
+    color: var(--colorNeutralForegroundOnBrand);
+    border: none;
+}
+
+.showButton:hover {
+    background: var(--colorBrandBackground);
+    opacity: 0.9;
+}
+
+.tryButton {
+    background: var(--colorBrandBackground);
+    color: var(--colorNeutralForegroundOnBrand);
+    border: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.tryButton:hover {
+    background: var(--colorBrandBackground);
+    opacity: 0.9;
+}
+
+.tryButtonIcon {
+    font-size: 16px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .buttonsContainer {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .button {
+        width: 100%;
+        max-width: 280px;
+    }
+
+    .featureGrid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .stepNavigation {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .stepNavigation > div:first-child,
+    .stepNavigation > div:last-child {
+        display: flex;
+        gap: 12px;
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .buttonsContainer,
+    .buttonsContainerSingle {
+        padding: 16px;
+    }
+
+    .button {
+        padding: 14px 20px;
+        font-size: 16px;
+    }
+
+    .tryButtonIcon {
+        font-size: 18px;
+    }
+
+    .stepCard {
+        padding: 16px;
+    }
+
+    .sectionTitle {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .accordionHeader {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+}
+
+@media (max-width: 480px) {
+    .tutorial {
+        padding: 0;
+    }
+
+    .stepNavigation {
+        padding: 12px;
+    }
+
+    .featureIcon {
+        font-size: 20px;
+        width: 32px;
+        height: 32px;
+    }
+
+    .stepNumber {
+        width: 28px;
+        height: 28px;
+        font-size: 14px;
+    }
+}

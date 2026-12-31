@@ -1,0 +1,109 @@
+.layout {
+    display: grid;
+    grid-template-areas: "details list";
+    grid-template-columns: 320px auto;
+}
+
+.list {
+    grid-area: list;
+    padding: var(--spacingVerticalXS);
+}
+
+.detailsStack {
+    grid-area: details;
+    display: grid;
+    min-width: 0;
+    background: var(--colorNeutralBackground2);
+}
+
+.details {
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacingVerticalM);
+    padding: var(--spacingVerticalM) var(--spacingHorizontalM);
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+.details[data-active="false"] {
+    visibility: hidden;
+}
+
+.description {
+    color: var(--colorNeutralForeground2);
+}
+
+.facts {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: var(--spacingVerticalXS) var(--spacingHorizontalM);
+    margin: 0;
+    font-size: var(--fontSizeBase200);
+    line-height: var(--lineHeightBase200);
+}
+
+.factLabel {
+    color: var(--colorNeutralForeground3);
+}
+
+.factHint {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacingHorizontalXXS);
+    cursor: help;
+}
+
+/* Fluent ships the info icon only in 12px and 16px; 14px sits between the caption text and its line height. */
+.factHintIcon {
+    width: 14px;
+    height: 14px;
+}
+
+.factValue {
+    margin: 0;
+    color: var(--colorNeutralForeground1);
+}
+
+.meter {
+    display: inline-flex;
+    gap: var(--spacingHorizontalXXS);
+    vertical-align: middle;
+}
+
+.meterStep {
+    width: 16px;
+    height: 6px;
+    border-radius: var(--borderRadiusCircular);
+    background: var(--colorNeutralStroke2);
+}
+
+.meterStep[data-active="true"] {
+    background: var(--colorNeutralForeground3);
+}
+
+@media (max-width: 640px) {
+    .layout {
+        grid-template-areas:
+            "list"
+            "details";
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .detailsStack {
+        contain: inline-size;
+    }
+}
+
+/* The details follow the hovered model. Touch devices can't hover and a tap selects right away, so they only get the list. */
+@media (hover: none) {
+    .layout {
+        grid-template-areas: "list";
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .detailsStack {
+        display: none;
+    }
+}
