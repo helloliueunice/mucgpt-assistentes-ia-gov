@@ -4,6 +4,7 @@ import { tutorialsTranslations } from "./i18n.tutorials";
 import { documentLibraryTranslations } from "./i18n.documents";
 import { mcpToolsTranslations } from "./i18n.mcp-tools";
 import { greetingTranslations } from "./i18n.greetings";
+import { ptBRTranslations } from "./i18n.pt-BR";
 
 i18n
     // pass the i18n instance to react-i18next.
@@ -12,7 +13,8 @@ i18n
     // for all options read: https://www.i18next.com/overview/configuration-options
     .init({
         debug: true,
-        fallbackLng: "DE",
+        lng: "pt-BR",
+        fallbackLng: "pt-BR",
         interpolation: {
             escapeValue: false // not needed for react as it escapes by default
         },
@@ -385,6 +387,7 @@ i18n
                         next: "Weiter",
                         loading: "Lade Konfiguration...",
                         language_names: {
+                            "pt-BR": "Português (Brasil)",
                             DE: "Deutsch",
                             EN: "Englisch",
                             BA: "Bairisch",
@@ -1470,6 +1473,7 @@ i18n
                         next: "Next",
                         loading: "Loading...",
                         language_names: {
+                            "pt-BR": "Portuguese (Brazil)",
                             DE: "German",
                             EN: "English",
                             BA: "Bavarian",
@@ -2410,6 +2414,7 @@ i18n
                         next: "Weida",
                         loading: "Lade Konfiguration...",
                         language_names: {
+                            "pt-BR": "Portugiesisch (Brasilien)",
                             DE: "Deitsch",
                             EN: "Englisch",
                             BA: "Boarisch",
@@ -3555,6 +3560,7 @@ i18n
                         next: "Suivant",
                         loading: "Chargement de la configuration...",
                         language_names: {
+                            "pt-BR": "Portugais (Brésil)",
                             DE: "Allemand",
                             EN: "Anglais",
                             BA: "Bavarois",
@@ -4607,6 +4613,7 @@ i18n
                         next: "Далі",
                         loading: "Завантаження конфігурації...",
                         language_names: {
+                            "pt-BR": "Португальська (Бразилія)",
                             DE: "Німецька",
                             EN: "Англійська",
                             BA: "Баварська",
@@ -5311,6 +5318,9 @@ i18n
                     },
                     ...tutorialsTranslations.UK
                 }
+            },
+            "pt-BR": {
+                translation: ptBRTranslations
             }
         }
     });

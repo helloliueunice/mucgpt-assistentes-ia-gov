@@ -80,6 +80,10 @@ CANVAS_METADATA = {
             "name": "Write to Canvas",
             "description": "Replaces the entire canvas content with new markdown text.",
         },
+        "português": {
+            "name": "Escrever na área de trabalho",
+            "description": "Substitui todo o conteúdo da área de trabalho por um novo texto em Markdown.",
+        },
     },
     "canvas_edit": {
         "deutsch": {
@@ -90,6 +94,10 @@ CANVAS_METADATA = {
             "name": "Edit Canvas",
             "description": "Replaces an exact passage in the canvas with new text.",
         },
+        "português": {
+            "name": "Editar área de trabalho",
+            "description": "Substitui um trecho exato da área de trabalho por um novo texto.",
+        },
     },
     "canvas_read": {
         "deutsch": {
@@ -99,6 +107,10 @@ CANVAS_METADATA = {
         "english": {
             "name": "Read Canvas",
             "description": "Returns the current canvas content as markdown.",
+        },
+        "português": {
+            "name": "Ler área de trabalho",
+            "description": "Lê o conteúdo atual da área de trabalho em Markdown.",
         },
     },
 }

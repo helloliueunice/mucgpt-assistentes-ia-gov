@@ -14,6 +14,13 @@ export function mapUILanguageToWhisper(contextLang: string): string | undefined 
         case "en":
         case "english":
             return "en";
+        case "pt":
+        case "pt-br":
+        case "pt_br":
+        case "português":
+        case "portugues":
+        case "brazilian portuguese":
+            return "pt";
         case "fr":
         case "français":
         case "francais":
@@ -41,6 +48,13 @@ export function mapContextToBackendLang(contextLang: string): string {
         case "english":
         case "en":
             return "english";
+        case "pt":
+        case "pt-br":
+        case "pt_br":
+        case "português":
+        case "portugues":
+        case "brazilian portuguese":
+            return "português";
         case "français":
         case "francais":
         case "french":
@@ -58,7 +72,8 @@ export function mapContextToBackendLang(contextLang: string): string {
         case "deutsch":
         case "german":
         case "de":
-        default:
             return "deutsch";
+        default:
+            return "português";
     }
 }

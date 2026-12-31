@@ -16,6 +16,7 @@ interface Language {
 
 // Defining languages outside component to avoid re-creation on each render
 const AVAILABLE_LANGUAGES: Language[] = [
+    { code: "pt-BR", flagClassName: styles.languageFlagPTBR },
     { code: "DE", flagClassName: styles.languageFlagDE },
     { code: "EN", flagClassName: styles.languageFlagEN },
     { code: "BA", flagClassName: styles.languageFlagBA },

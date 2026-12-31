@@ -39,6 +39,10 @@ SIMPLIFY_METADATA = {
         "name": "Спростити",
         "description": "Спрощує складні німецькі тексти до рівня A2 за принципами простої мови.",
     },
+    "português": {
+        "name": "Simplificar",
+        "description": "Simplifica textos complexos para linguagem simples, clara e fácil de entender no serviço público.",
+    },
 }
 
 

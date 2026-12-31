@@ -46,6 +46,10 @@ BRAINSTORMING_METADATA = {
         "name": "Мозковий штурм",
         "description": "Створює або вдосконалює детальну ментальну карту для заданої теми у форматі markdown на основі відгуків користувачів.",
     },
+    "português": {
+        "name": "Brainstorming",
+        "description": "Cria ou aprimora um mapa mental detalhado sobre um tema, em Markdown, com base no retorno da pessoa usuária.",
+    },
 }
 
 BRAINSTORMING_SKILL = SkillTool(

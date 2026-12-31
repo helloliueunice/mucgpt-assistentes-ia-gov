@@ -95,7 +95,7 @@ describe("chatGreeting", () => {
     });
 
     it("has matching translation keys and counts across all supported locales", () => {
-        const locales: SupportedGreetingLocale[] = ["DE", "EN", "BA", "FR", "UK"];
+        const locales: SupportedGreetingLocale[] = ["DE", "EN", "BA", "FR", "UK", "pt-BR"];
         const categories = Object.keys(greetingTranslations.DE) as GreetingCategory[];
 
         for (const category of categories) {

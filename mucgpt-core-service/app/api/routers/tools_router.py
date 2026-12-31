@@ -29,7 +29,7 @@ router = APIRouter(prefix="/v1")
 )
 async def list_tools(
     user_info=Depends(authenticate_user),
-    lang: str = "deutsch",
+    lang: str = "português",
     force_reload: bool = False,
 ) -> ToolListResponse:
     """
@@ -37,7 +37,7 @@ async def list_tools(
 
         Args:
         :param user_info: Authenticated user
-        :param lang: Language for tool metadata. Supported: deutsch, english, français, bairisch, українська
+        :param lang: Language for tool metadata. Supported: português, deutsch, english, français, bairisch, українська
         :param force_reload: If true, bypass cache and force-refresh MCP tools for this request
     """
     return await list_tool_metadata(

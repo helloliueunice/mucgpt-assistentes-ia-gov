@@ -131,12 +131,14 @@ jobs:
             --generate-notes \
             --notes "$notes"
       - name: Log in to openCode container registry
+        if: ${{ secrets.OPENCODE_REGISTRY_USERNAME != '' && secrets.OPENCODE_REGISTRY_TOKEN != '' }}
         uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
           registry: registry.opencode.de
           username: ${{ secrets.OPENCODE_REGISTRY_USERNAME }}
           password: ${{ secrets.OPENCODE_REGISTRY_TOKEN }}
       - name: Push image to openCode container registry
+        if: ${{ secrets.OPENCODE_REGISTRY_USERNAME != '' && secrets.OPENCODE_REGISTRY_TOKEN != '' }}
         env:
           # openCode's registry front kills long HTTP/2 uploads with
           # PROTOCOL_ERROR (issue #1514); force HTTP/1.1 for the copy.

@@ -19,7 +19,7 @@ export default defineConfig(({ mode }) => {
                           manifest: {
                               name: "MUCGPT",
                               short_name: "MUCGPT",
-                              description: "KI-Assistent der Landeshauptstadt München",
+                              description: "Assistente de IA para a gestão pública brasileira, adaptado do MUCGPT",
                               theme_color: "#2563eb",
                               background_color: "#f8fafc",
                               display: "standalone",

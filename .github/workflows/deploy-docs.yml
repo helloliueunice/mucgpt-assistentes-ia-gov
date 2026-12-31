@@ -42,14 +42,17 @@ jobs:
         working-directory: docs
 
       - name: Setup Pages
+        if: github.repository == 'it-at-m/mucgpt'
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
 
       - name: Upload artifact
+        if: github.repository == 'it-at-m/mucgpt'
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: "./docs/.vitepress/dist"
 
   deploy:
+    if: github.repository == 'it-at-m/mucgpt'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

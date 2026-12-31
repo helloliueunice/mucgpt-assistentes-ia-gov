@@ -1,3 +1,5 @@
+> **Português do Brasil:** esta é uma adaptação PT-BR do MUCGPT para a gestão pública brasileira (BBSIA / LIIA-Enap), baseada no projeto [it-at-m/mucgpt](https://github.com/it-at-m/mucgpt). Leia o guia em [README_pt-BR.md](README_pt-BR.md). A licença MIT e os créditos da cidade de Munique permanecem intactos em [LICENSE](LICENSE).
+
 <!-- PROJECT LOGO -->
 <div align="center">
   <img src="mucgpt-frontend/src/assets/edelweiss_full_borderd.svg" alt="MUCGPT logo" width="900" />

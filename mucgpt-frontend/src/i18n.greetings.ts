@@ -10,7 +10,7 @@ export interface GreetingVariantSet {
 
 export type GreetingLocaleCatalog = Record<GreetingCategory, GreetingVariantSet>;
 
-export type SupportedGreetingLocale = "DE" | "EN" | "BA" | "FR" | "UK";
+export type SupportedGreetingLocale = "DE" | "EN" | "BA" | "FR" | "UK" | "pt-BR";
 
 export const greetingTranslations: Record<SupportedGreetingLocale, GreetingLocaleCatalog> = {
     DE: {
@@ -320,6 +320,68 @@ export const greetingTranslations: Record<SupportedGreetingLocale, GreetingLocal
                 "Починаймо!",
                 "Чим можу допомогти?",
                 "Що ви хочете дізнатися?"
+            ]
+        }
+    },
+    "pt-BR": {
+        morning: {
+            named: ["Bom dia, {{user}}!", "Bom dia, {{user}}.", "Que o seu dia comece bem, {{user}}."],
+            nameless: ["Bom dia!", "Bom dia.", "Que o dia comece bem."]
+        },
+        midday: {
+            named: ["Olá, {{user}}!", "Bom meio-dia, {{user}}.", "Oi, {{user}}, espero que o dia esteja indo bem."],
+            nameless: ["Olá!", "Bom meio-dia!", "Espero que o dia esteja indo bem."]
+        },
+        afternoon: {
+            named: ["Boa tarde, {{user}}!", "Tenha uma boa tarde, {{user}}.", "Oi, {{user}}, como estão as coisas?"],
+            nameless: ["Boa tarde!", "Tenha uma boa tarde!", "Oi, como está o dia?"]
+        },
+        evening: {
+            named: ["Boa noite, {{user}}!", "Tenha uma boa noite, {{user}}.", "Oi, {{user}}, o que ainda falta hoje?"],
+            nameless: ["Boa noite!", "Tenha uma boa noite!", "Oi, o que ainda falta hoje?"]
+        },
+        night: {
+            named: ["Oi, {{user}}, o que ainda está na sua lista?"],
+            nameless: ["Oi, o que ainda está na sua lista?"]
+        },
+        monday: {
+            named: ["Ótimo começo de semana, {{user}}!", "Que seja uma boa semana, {{user}}."],
+            nameless: ["Ótimo começo de semana!", "Que seja uma boa semana!"]
+        },
+        friday: {
+            named: ["Boa sexta-feira, {{user}}!", "O fim de semana está chegando, {{user}}!"],
+            nameless: ["Boa sexta-feira!", "O fim de semana está chegando!"]
+        },
+        event_christmas: {
+            named: ["Boas festas, {{user}}!", "Desejo festas tranquilas, {{user}}.", "Um fim de ano acolhedor, {{user}}."],
+            nameless: ["Boas festas!", "Desejo festas tranquilas!", "Um fim de ano acolhedor!"]
+        },
+        event_new_years_eve: {
+            named: ["Tudo de bom no ano novo, {{user}}!", "Desejo dias calmos de fim de ano, {{user}}.", "O ano está quase terminando, {{user}}!"],
+            nameless: ["Tudo de bom no ano novo!", "Desejo dias calmos de fim de ano.", "O ano está quase terminando!"]
+        },
+        event_new_year: {
+            named: ["Feliz Ano Novo, {{user}}!", "Desejo um ótimo ano novo, {{user}}!", "Bem-vindo ao novo ano, {{user}}!"],
+            nameless: ["Feliz Ano Novo!", "Desejo um ótimo ano novo!", "Bem-vindo ao novo ano!"]
+        },
+        general: {
+            named: [
+                "Olá, {{user}}, no que você está trabalhando hoje?",
+                "Que bom ver você, {{user}}.",
+                "No que vamos trabalhar hoje?",
+                "Por onde começamos, {{user}}?",
+                "Vamos começar!",
+                "Como posso ajudar, {{user}}?",
+                "O que você gostaria de saber?"
+            ],
+            nameless: [
+                "No que você está trabalhando hoje?",
+                "Que bom ver você.",
+                "No que vamos trabalhar hoje?",
+                "Por onde começamos?",
+                "Vamos começar!",
+                "Como posso ajudar?",
+                "O que você gostaria de saber?"
             ]
         }
     }

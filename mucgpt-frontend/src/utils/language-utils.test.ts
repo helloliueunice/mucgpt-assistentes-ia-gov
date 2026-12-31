@@ -11,6 +11,8 @@ describe("mapUILanguageToWhisper", () => {
         ["bayerisch", "de"],
         ["en", "en"],
         ["English", "en"],
+        ["pt-BR", "pt"],
+        ["português", "pt"],
         ["fr", "fr"],
         ["français", "fr"],
         ["french", "fr"],
@@ -38,10 +40,12 @@ describe("mapContextToBackendLang", () => {
         ["bayerisch", "bairisch"],
         ["uk", "українська"],
         ["Ukrainian", "українська"],
+        ["pt-BR", "português"],
+        ["português", "português"],
         ["de", "deutsch"],
         ["Deutsch", "deutsch"],
         ["german", "deutsch"],
-        ["unknown", "deutsch"]
+        ["unknown", "português"]
     ])("maps %s to %s", (input, expected) => {
         expect(mapContextToBackendLang(input)).toBe(expected);
     });

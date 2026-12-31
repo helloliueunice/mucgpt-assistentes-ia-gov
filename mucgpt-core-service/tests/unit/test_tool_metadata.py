@@ -29,8 +29,11 @@ class TestResolveLang:
             ("bavarian", "bairisch"),
             ("українська", "ukrainisch"),
             ("ukrainian", "ukrainisch"),
-            ("spanish", "deutsch"),  # unknown falls back to the default language
-            ("", "deutsch"),
+            ("português", "português"),
+            ("pt-BR", "português"),
+            ("pt", "português"),
+            ("spanish", "português"),  # unknown falls back to the default language
+            ("", "português"),
         ],
     )
     def test_language_aliases(self, input_lang: str, expected: str) -> None:
@@ -135,6 +138,7 @@ async def test_list_tool_metadata_local_tool_display_uses_language() -> None:
         ("français", "Remue-méninges", "Génère ou améliore"),
         ("bairisch", "Brainstorming", "Macht a genaue Mindmap"),
         ("ukrainisch", "Мозковий штурм", "Створює або вдосконалює"),
+        ("português", "Brainstorming", "Cria ou aprimora"),
     ],
 )
 async def test_list_tool_metadata_includes_localized_skill(

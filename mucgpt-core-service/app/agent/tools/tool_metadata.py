@@ -9,23 +9,36 @@ from core.auth import AuthenticationResult
 from mcp_service.tools import get_tools as get_mcp_tools
 
 # Aliases accepted for each supported UI language; anything unrecognized falls
-# back to "deutsch" (this app's default language).
+# back to "português" (this adaptation's default language).
 _LANG_ALIASES = {
+    "deutsch": "deutsch",
+    "german": "deutsch",
+    "de": "deutsch",
     "english": "english",
+    "en": "english",
     "français": "français",
     "francais": "français",
     "french": "français",
+    "fr": "français",
     "bairisch": "bairisch",
     "bavarian": "bairisch",
     "bayerisch": "bairisch",
     "українська": "ukrainisch",
     "ukrainisch": "ukrainisch",
     "ukrainian": "ukrainisch",
+    "uk": "ukrainisch",
+    "português": "português",
+    "portugues": "português",
+    "portuguese": "português",
+    "brazilian portuguese": "português",
+    "pt": "português",
+    "pt-br": "português",
+    "pt_br": "português",
 }
 
 
 def _resolve_lang(lang: str) -> str:
-    return _LANG_ALIASES.get(lang.lower(), "deutsch")
+    return _LANG_ALIASES.get(lang.lower(), "português")
 
 
 def _infer_mcp_source(tool_name: str, mcp_sources: set[str]) -> str | None:
@@ -46,7 +59,7 @@ def _infer_mcp_source(tool_name: str, mcp_sources: set[str]) -> str | None:
 
 async def list_tool_metadata(
     user_info: AuthenticationResult,
-    lang: str = "Deutsch",
+    lang: str = "português",
     force_reload: bool = False,
 ) -> ToolListResponse:
     """Return name/description metadata for all tools available to user_info, in the given language.
