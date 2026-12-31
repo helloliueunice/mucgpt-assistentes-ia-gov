@@ -27,4 +27,6 @@ jobs:
       - name: Run pt-BR i18n tests
         run: |
           cd ./mucgpt-frontend
-          npm test -- src/i18n.pt-BR.test.ts
+          # Coverage thresholds apply to the full frontend suite; this job only
+          # checks translation-key integrity.
+          npx vitest run src/i18n.pt-BR.test.ts --coverage.enabled=false
