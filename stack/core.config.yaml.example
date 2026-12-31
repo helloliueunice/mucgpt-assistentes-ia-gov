@@ -1,0 +1,404 @@
+# Core Service Configuration for Docker Compose Stack
+# This file is mounted into the core-service container at /app/config.yaml
+#
+# Priority order (highest to lowest):
+# 1. Environment variables (MUCGPT_CORE_* for top-level, MUCGPT_CORE_<SECTION>__<FIELD> for nested)
+# 2. YAML configuration file (this file)
+# 3. .env file
+#
+# YAML keys are lowercase. Legacy UPPERCASE YAML keys are ignored (legacy SSO
+# keys fail startup validation) - migrate
+# existing config files. Environment variable names stay UPPERCASE.
+#
+# SECURITY - secrets doctrine:
+# Do NOT store real secrets (passwords, API keys, tokens) in this file.
+# Config files are often mounted as ConfigMaps (leaking values into etcd) or get
+# committed to Git. Provide secrets via environment variables instead - they
+# always override YAML values. The demo values kept below exist only so the
+# local docker-compose demo stack runs out of the box.
+#
+# Nested env vars use __ (double underscore) as delimiter, e.g. MUCGPT_CORE_REDIS__HOST
+
+# General settings
+version: "0.7.1"
+log_config: "logconf.yaml"
+
+# Frontend settings
+env_name: "MUCGPT🦜"
+alternative_logo: false
+# Enables the browser-based speech-to-text feature. Transcription itself runs fully
+# client-side (models are downloaded and cached by the browser; no audio reaches the backend).
+transcription_enabled: false
+# The single model id used for transcription by every user (must match an
+# entry of the frontend's TRANSCRIPTION_MODELS list). There is no default —
+# the feature stays disabled while this is unset. Recommended (runs entirely
+# on WASM, no WebGPU needed): "Olicorne/parakeet-tdt-0.6b-v3-ultra-onnx"
+# (Parakeet Ultra: 25 languages incl. Ukrainian + punctuation, ~410 MB
+# download), "mrfakename/parakeet-redux-ONNX" (Parakeet Redux: smaller,
+# weaker German/French/Ukrainian + noise robustness) or
+# "istupakov/canary-180m-flash-onnx" (compact, 4 languages).
+transcription_model: "Olicorne/parakeet-tdt-0.6b-v3-ultra-onnx"
+ai_act_compliance_check_enabled: true
+# Canvas limits (characters); exposed to the frontend via /config
+canvas_content_max_chars: 262144
+canvas_editor_max_chars: 524288
+canvas_export_image_max_bytes: 5242880
+# HTML tag names allowed inside canvas markdown (e.g. <u> for underline, which
+# GFM cannot express); exposed to the frontend via /config. Lowercase plain tag
+# names without attributes; the list may only restrict the release's supported
+# set (an unsupported tag fails core startup). Empty list disables raw HTML.
+canvas_allowed_html_tags: ["u"]
+# Glob-style host patterns ('*' matches any sequence of characters,
+# everything else is literal) whose links are rendered clickable with their
+# full URL (matched in full against the hostname — "*.muenchen.de" covers all
+# subdomains, a bare apex "muenchen.de" would need its own entry); exposed to
+# the frontend via /config. All other links stay clickable but lose query
+# string, fragment and userinfo; images are only loaded automatically from
+# these hosts; during PDF/DOCX export the core service also downloads images
+# hosted on these hosts server-side (https only). Empty list (code default):
+# every link stays sanitized.
+allowed_link_domains: ["*.muenchen.de"]
+# Central classification catalogs (confidentiality and personal data). Empty
+# by default; levels are referenced by `id`, `value` is the comparable rank and
+# must be unique per dimension and never reused. A configured dimension needs
+# at least one level with supported: true. Values are shown verbatim (not
+# translated); colors are semantic roles: neutral | info | success | warning |
+# danger | brand. Override via MUCGPT_CORE_CLASSIFICATIONS (JSON object): keys
+# merge with this section, {} keeps all levels, and a dimension key replaces
+# only that dimension's levels list. To clear both dimensions, use
+# {"confidentiality": {"levels": []}, "personal_data": {"levels": []}}.
+classifications:
+  confidentiality:
+    levels:
+      - id: "public"
+        value: 0
+        title: "Public"
+        description: "Data that is approved for publication."
+        info_url: "https://intranet.example.org/data-classification#public"
+        icon: "globe"
+        color: "neutral"
+        supported: true
+      - id: "internal"
+        value: 1
+        title: "Internal"
+        description: "Data for internal use only."
+        info_url: "https://intranet.example.org/data-classification#internal"
+        icon: "shield"
+        color: "info"
+        supported: true
+  personal_data:
+    levels:
+      - id: "none"
+        value: 0
+        title: "No personal data"
+        description: "Content that does not relate to a natural person."
+        info_url: "https://intranet.example.org/privacy#none"
+        icon: "person"
+        color: "neutral"
+        supported: true
+      - id: "personal"
+        value: 1
+        title: "Personal data"
+        description: "Content that relates to a natural person."
+        info_url: "https://intranet.example.org/privacy#personal-data"
+        icon: "person"
+        color: "warning"
+        supported: true
+app_version: "2.0"
+frontend_version: "0.0.2"
+assistant_version: "0.0.3"
+release_notes:
+  - version: "2.0.x"
+    content: |
+      ## AGI reached
+
+      Pls don't tell anybody
+owner_profile_url_template: "https://intranet.example.org/person/{uid}"  # {uid} is replaced with the owner ID
+
+# Backend settings
+unauthorized_user_redirect_url: "<your-url>"
+ad2image_url: "<your-ad2image-url>"  # Base URL of the ad2image service for avatar images
+
+# PostgreSQL persistence settings
+db:
+  host: "checkpoint-postgres"
+  port: 5432
+  name: "checkpoints"
+  user: "admin"
+  # Demo value for the local stack only (matches POSTGRES_PASSWORD in docker-compose.yml).
+  # For real deployments provide it via MUCGPT_CORE_DB__PASSWORD instead of storing it here.
+  password: "admin"
+  # Shared fallbacks for the two psycopg pools (conversation persistence and
+  # document store). Keep the sum across replicas below the server's
+  # max_connections. See docs/operations/documents.md.
+  pool_min_size: 4
+  pool_max_size: 20
+  # Seconds after which an unused connection beyond min_size is closed.
+  pool_max_idle: 60.0
+  # Requests queued waiting for a pooled connection; 0 means unbounded.
+  pool_max_waiting: 50
+  pool_timeout: 30.0
+  connect_timeout: 10.0
+  # Bounds one catalog/conversation statement; COMMIT finalization is not covered.
+  statement_timeout: 60.0
+  # Per-pool overrides of the shared pool_* fallbacks. Each pool can set
+  # min_size, max_size, max_idle and max_waiting; unset keys fall back.
+  conversation_pool:
+    # Always-open DB connections for chat history persistence.
+    min_size: 4
+    max_size: 8
+  document_pool:
+    # Always-open DB connections for the document library store.
+    min_size: 2
+    max_size: 3
+  # SQLAlchemy engine pools. pool_size connections stay open after use;
+  # max_overflow extra connections are opened on demand and closed after use.
+  chats_engine:
+    # Serves every history, title, favorite and canvas request.
+    pool_size: 5
+    max_overflow: 5
+  catalog_engine:
+    # Serves only the document library catalog.
+    pool_size: 2
+    max_overflow: 2
+
+# Central guardrail definitions. Documents attach a configured guardrail by ID.
+# Sensitive-content findings store categories and counts only, never matched values.
+guardrails:
+  sensitive_content:
+    enabled: true
+    # Own organisation's addresses appear in nearly every letter; ignore them.
+    ignored_email_domains: []
+    # e.g. ["phone"] to stop flagging phone numbers in letterheads.
+    disabled_categories: []
+
+# Document-library ingestion bounds (MUCGPT_CORE_DOCUMENTS__MAX_UPLOAD_BYTES, etc.).
+# Accepted extracted text is retained verbatim; original binaries are not stored.
+documents:
+  max_upload_bytes: 104857600
+  max_text_bytes: 5242880
+  parser_response_max_bytes: 10485760
+  preview_max_chars: 1000
+  # Deadlines in seconds for a whole upload/deletion. cleanup_timeout bounds the
+  # cleanup after a failed upload and is additional to ingestion_timeout.
+  # See docs/operations/documents.md#document-operation-deadlines for sizing guidance.
+  # xberg_timeout remains the HTTP inactivity timeout; the ingestion deadline
+  # rejects late parse results but cannot interrupt a running decode worker.
+  ingestion_timeout: 300.0
+  deletion_timeout: 90.0
+  cleanup_timeout: 60.0
+  # Retry stale processing/deleting rows so their quota slots return.
+  recovery_enabled: true
+  recovery_interval_seconds: 300.0
+  recovery_stale_after_seconds: 900.0
+  recovery_batch_size: 50
+  # Activate central guardrails by ID; [] disables document scanning.
+  guardrails: [sensitive_content]
+
+# Compliance cache settings
+# If enabled, compliance check results are cached in Redis and can be verified by the assistant service.
+compliance_cache_enabled: true
+# Time-to-live for compliance cache entries in seconds (default: 30 minutes)
+compliance_cache_ttl_seconds: 1800
+
+# Parsing settings
+parser_backend: "xberg"
+xberg_url: "http://xberg-full:8000"
+# HTTP inactivity timeout for one parser request.
+xberg_timeout: 120.0
+# Deadline for one /v1/parse request; a result that arrives later is rejected
+# (the document upload path uses documents.ingestion_timeout instead). A decode
+# worker cannot be interrupted, so the response may arrive after the deadline;
+# the byte cap bounds the work, not the elapsed time.
+parse_timeout: 180.0
+
+# Langfuse is configured via the standard environment variables
+# LANGFUSE_PUBLIC_KEY, LANGFUSE_SECRET_KEY and LANGFUSE_HOST; the Langfuse SDK
+# reads them directly.
+# WARNING: MUCGPT_CORE_LANGFUSE__* environment variables are NO LONGER read
+# (silently ignored) - credentials must use the unprefixed standard
+# LANGFUSE_* names.
+
+# Prompt settings (optional - nested under prompts key)
+# Configure prompt names exactly like the local Markdown files in
+# mucgpt-core-service/app/agent/prompt_pool/, without the .md suffix.
+# Langfuse is tried first; local prompt files are the compatibility fallback.
+# prompts:
+#   folders:
+#     - name: "defaults"
+#       prompts:
+#         # General system instructions used for regular chat.
+#         - name: "default_instructions"
+#           label: "production"
+#         # Instructions for reading selected documents from the virtual filesystem.
+#         - name: "document_instructions"
+#           label: "production"
+#     - name: "generation_prompts"
+#       prompts:
+#         # Generates a concise title for a chat conversation.
+#         - name: "chat_title"
+#           label: "production"
+#         # Generates a name for an assistant created from a prompt seed.
+#         - name: "assistant_name"
+#           label: "production"
+#         # Generates an assistant description from a prompt seed.
+#         - name: "assistant_description"
+#           label: "production"
+#         # Generates an assistant system prompt from a prompt seed.
+#         - name: "assistant_systemprompt"
+#           label: "production"
+#     - name: "compliance_prompts"
+#       prompts:
+#         # Screens for high-risk migration, asylum, and border-control use cases.
+#         - name: "migration_asylum_border"
+#           label: "production"
+#         # Screens for high-risk public-service access and benefit decisions.
+#         - name: "public_services_access"
+#           label: "production"
+#         # Screens for high-risk employment and worker-management use cases.
+#         - name: "hr_employment"
+#           label: "production"
+#         # Screens for high-risk education and vocational-training use cases.
+#         - name: "education"
+#           label: "production"
+
+# MCP Settings (Model Context Protocol)
+# Used by core service for external tool integration
+# Users only see and select tool groups (group / tool_groups, default: the source id).
+# Enabling a group enables all of its tools.
+mcp:
+  sources:
+    "organization-docs":
+      url: "http://mcpdoc-server:8088/sse"
+      transport: "sse"
+      forward_token: false
+      group: "organization-docs"
+      # allowed_tools: ["fetch_docs", "list_doc_sources"]  # Exact names; omitted/null allows all, [] disables this source.
+      # run_limit: 4  # Per-tool calls per turn; default is 10. Null = unlimited.
+      overrides:
+        - name: "fetch_docs"
+          description: "Loads information from a specific documentation URL. Always provide the complete URL."
+          # run_limit: 2  # Omitted inherits the source; null = unlimited.
+        - name: "list_doc_sources"
+          description: "Lists available documentation sources. Use fetch_docs to retrieve relevant content."
+      # ...
+
+    # Example for custom headers to authenticate with MCP server via litellm proxy
+    # authentication with litellm via Bearer
+    # authentication with mcp server via basic auth
+    "mcp-name":
+      url: "<your-mcp-url>"
+      transport: "streamable_http"
+      forward_token: true
+      # Provide tokens/keys via environment variables or a secret manager instead
+      # of storing them in this file (nested env overrides for keyed sources are
+      # impractical; keep such sources in a protected config or inject via env).
+      # forward_auth_override: "Basic <base64 encoded email:token>"
+      # headers:
+      #   x-litellm-api-key: "<your-api-key>"
+      group: "name"
+      # Example tool description overrides.
+      overrides:
+        - name: "tool-name"
+          description: "detailed tool description"
+          group: "extra group in ui"
+        # ...
+  cache_ttl: 123
+
+# Browser chat migration protection. Imports are admitted through a distributed
+# Redis slot limit so a large login wave cannot overwhelm checkpoint writes.
+chat_migration_max_concurrent_imports: 4
+chat_migration_slot_ttl_seconds: 300
+
+# Providers configuration
+# Connection settings (type/endpoint/api_key/api_version) live in this `providers`
+# dict; model entries reference a provider via `provider: <key>`. Provider keys
+# MUST be lowercase: env var name segments are lowercased, so uppercase keys
+# would silently miss their env overrides.
+# Unlike the old per-model api_key, api_key is now per provider and MUST be
+# provided via environment variables (ProviderConfig requires api_key, so the
+# stack fails settings validation without it). Set this in .env BEFORE the
+# first start:
+#   MUCGPT_CORE_PROVIDERS__MY_GATEWAY__API_KEY
+# Do not store real API keys in this file - provide them via
+# MUCGPT_CORE_PROVIDERS__<KEY>__API_KEY or protect this file accordingly.
+providers:
+  my_gateway:
+    type: "openai"             # "openai" or "azure"
+    endpoint: "https://your-litellm-gateway.example.org/"
+    # Required: set MUCGPT_CORE_PROVIDERS__MY_GATEWAY__API_KEY in .env before the first start.
+    # api_key: "<your-sk>"
+    api_version: ""            # only needed for type "azure"
+
+# Models configuration
+# Configure your LLM models here instead of using the MUCGPT_CORE_MODELS
+# environment variable (JSON array).
+# Reasoning effort sent to reasoning models when neither the request nor the model's
+# default_reasoning_effort sets one. Set to null to omit it and use the provider default.
+fallback_reasoning_effort: "low"
+models:
+  - provider: "my_gateway"     # required reference into providers
+    id: "gpt-4o"
+    deployment: ""             # only needed for type "azure"
+    deep_agent:
+      # Built-in tools are disabled unless explicitly enabled for this model.
+      enabled_builtin_tools: [
+        "write_todos",
+        "ls",
+        "read_file",
+        "write_file",
+        "edit_file",
+        "delete",
+        "glob",
+        "grep",
+        "execute",
+        "task",
+        ]
+      enable_summarization: true
+      enable_subagents: false
+      # Optional partial overrides; defaults: read_file=20, grep=20. Null means unlimited.
+      # builtin_tool_run_limits:
+      #   read_file: 30
+      #   grep: null
+    model_info:
+      internal_task_model_strength: null  # Optional: "weak" for chat titles, "strong" for assistant drafts
+      auto_enrich_from_model_info_endpoint: true
+      max_output_tokens: 16384
+      max_input_tokens: 128000
+      display_name: "<human-readable name>"  # Optional: shown instead of id
+      description: "<description>"
+      short_description: "<one-line summary>"
+      input_cost_per_token: 0.00000009
+      output_cost_per_token: 0.00000036
+      supports_reasoning: false
+      # Optional, usually provided by LiteLLM model_info. Valid levels: none, minimal,
+      # low, medium, high, max (e.g. privatemode.ai GLM models accept max). Requests are
+      # clamped to the nearest supported effort; without a default, fallback_reasoning_effort applies.
+      # supported_reasoning_efforts: [none, low, high, max]
+      # default_reasoning_effort: max
+      knowledge_cut_off: "2024-07-01"
+
+# Additional models can be added here as list items; they reference a provider:
+# - provider: "my_gateway"
+#   id: "<another-model>"
+#   deployment: ""             # only needed for type "azure"
+#   model_info:
+#     # ... model info ...
+
+# SSO Settings (Keycloak)
+# Used by both core and assistant services for authentication
+sso:
+  role: "mucgpt-user"
+  admin_role: "mucgpt-admin"
+  user_id_claim: "user_id"
+  organization_unit_claim: "organization_unit"
+
+# Redis Settings (Valkey in docker-compose)
+# Used by both core and assistant services for caching
+redis:
+  host: "valkey"
+  port: 6379
+  username: "default"
+  # Demo value for the local stack only (matches valkey in docker-compose.yml).
+  # For real deployments provide it via MUCGPT_CORE_REDIS__PASSWORD instead of storing it here.
+  password: "password"

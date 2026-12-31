@@ -1,0 +1,24 @@
+name: build
+on:
+  pull_request:
+  schedule:
+    - cron: "0 3 * * *" # daily default-branch scan
+permissions:
+  contents: read
+jobs:
+  build:
+    name: Security Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Use the official Trivy CLI instead of upstream org-specific actions or
+      # third-party action tags, so this fork does not depend on Munich secrets.
+      - name: Install Trivy
+        run: |
+          curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sh -s -- -b "$HOME/.local/bin" v0.77.0
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Scan repository
+        run: trivy fs --exit-code 0 --severity HIGH,CRITICAL --ignore-unfixed .

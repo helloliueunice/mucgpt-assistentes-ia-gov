@@ -1,0 +1,379 @@
+name: mucgpt-stack
+
+services:
+  #
+  # #### PostgreSQL ####
+  #
+  postgres:
+    image: postgres:18.1-alpine3.21@sha256:44d837eb4c2ed263474a95f0cc24745413c50924df60dd73ed6c4c3e36b84259
+    environment:
+      - POSTGRES_DB=assistants
+      - POSTGRES_USER=admin
+      - POSTGRES_PASSWORD=admin
+      - POSTGRES_HOST_AUTH_METHOD=trust
+      - PGDATA=/var/lib/postgresql/pgdata
+    ports:
+      - "5432:5432"
+    healthcheck: &healthcheck
+      test: ["CMD-SHELL", "pg_isready -d assistants -U admin"]
+      interval: 30s
+      timeout: 60s
+      retries: 3
+      start_period: 60s
+    security_opt: &security_settings
+      - no-new-privileges:true
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    networks:
+      - internal
+
+  checkpoint-postgres:
+    image: postgres:18.1-alpine3.21@sha256:44d837eb4c2ed263474a95f0cc24745413c50924df60dd73ed6c4c3e36b84259
+    environment:
+      - POSTGRES_DB=checkpoints
+      - POSTGRES_USER=admin
+      - POSTGRES_PASSWORD=admin
+      - PGDATA=/var/lib/postgresql/pgdata
+    ports:
+      - "5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -d checkpoints -U admin"]
+      interval: 30s
+      timeout: 60s
+      retries: 3
+      start_period: 60s
+    security_opt: *security_settings
+    volumes:
+      - checkpoint-postgres-data:/var/lib/postgresql
+    networks:
+      - internal
+
+  # see https://event-driven.io/en/automatically_connect_pgadmin_to_database/
+  pg-admin:
+    image: dpage/pgadmin4:9.19.0@sha256:3591b3d02910dcd817dec6fcaa681c278ba6966945283dd0ea0042731c330c83
+    environment:
+      - PGADMIN_DEFAULT_EMAIL=admin@admin.com
+      - PGADMIN_DEFAULT_PASSWORD=admin
+      - PGADMIN_CONFIG_SERVER_MODE=False
+      - PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED=False
+      - PGADMIN_REPLACE_SERVERS_ON_STARTUP=True
+      - PGADMIN_LISTEN_PORT=5050
+    ports:
+      - "5050:5050"
+    depends_on:
+      - postgres
+      - checkpoint-postgres
+    healthcheck:
+      <<: *healthcheck
+      test: ["CMD", "wget", "-O", "-", "http://localhost:5050/misc/ping"]
+    security_opt: *security_settings
+    volumes:
+      - "./pgadmin/servers.json:/pgadmin4/servers.json"
+      - "./pgadmin/pgpass:/pgadmin4/pgpass"
+    user: root # see https://github.com/pgadmin-org/pgadmin4/issues/6257
+    entrypoint: /bin/sh -c "chmod 600 /pgadmin4/pgpass; /entrypoint.sh;" # see https://www.postgresql.org/docs/current/libpq-pgpass.html#LIBPQ-PGPASS (last paragraph)
+    networks:
+      - internal
+
+  #
+  # #### Keycloak ####
+  #
+  keycloak:
+    container_name: keycloak
+    image: quay.io/keycloak/keycloak:26.8.2@sha256:7e66a96e4739239070aeaf72e4c5decf0f7f682cfc725b9f7ea2b336eaba38b3
+    command:
+      - start-dev
+    environment:
+      - KC_BOOTSTRAP_ADMIN_USERNAME=admin
+      - KC_BOOTSTRAP_ADMIN_PASSWORD=admin
+      - KC_HEALTH_ENABLED=true
+      - KC_HTTP_PORT=8100
+      - KC_HTTP_RELATIVE_PATH=/auth
+    ports:
+      - "8100:8100"
+    volumes:
+      - ./keycloak/plugins:/opt/keycloak/providers/
+    networks:
+      - internal
+    healthcheck:
+      <<: *healthcheck
+      test:
+        [
+          "CMD-SHELL",
+          "exec 3<>/dev/tcp/127.0.0.1/9000;echo -e 'GET /health/ready HTTP/1.1\r\nhost: http://localhost\r\nConnection: close\r\n\r\n' >&3;if [ $? -eq 0 ]; then exit 0;else exit 1;fi;",
+        ]
+    security_opt: *security_settings
+  init-keycloak:
+    image: klg71/keycloakmigration:0.3.1@sha256:9ddc34b452c29d00506bf4e935123a6bd354561ba87b84b2c3c760a13794d173
+    depends_on:
+      - keycloak
+    environment:
+      ADMIN_USER: admin
+      ADMIN_PASSWORD: admin
+      BASEURL: http://keycloak:8100/auth
+      WAIT_FOR_KEYCLOAK: "true"
+      EXIT_ON_ERROR: "true"
+      FAIL_ON_UNDEFINED_VARIABLES: "true"
+      KEYCLOAK_CHANGELOG: /migration/keycloak-changelog.yml
+    volumes:
+      - "./keycloak/migration:/migration"
+    networks:
+      - internal
+    security_opt: *security_settings
+
+  #
+  # #### Valkey ####
+  #
+  valkey:
+    image: valkey/valkey:9.1.3@sha256:3add1a336a920ea54770a001ab6feb3da5fceea96a40373a3a2cd469b815f0b7
+    ports:
+      - "6379:6379"
+    command: ["valkey-server", "--requirepass", "password"]
+    networks:
+      - internal
+    security_opt: *security_settings
+
+  #
+  # #### Gateway ####
+  #
+  refarch-gateway:
+    image: ghcr.io/it-at-m/refarch/refarch-gateway:1.10.2@sha256:549f0e48cfa31ce83ff8b77dbb114a4469e14f116cb71406d55957920dac18aa
+    depends_on:
+      init-keycloak:
+        condition: service_completed_successfully
+      keycloak:
+        condition: service_healthy
+    ports:
+      - "8083:8080"
+    env_file:
+      - ./.env
+    environment:
+      - ALLOWED_ORIGINS_PUBLIC=http://localhost:*
+      - ALLOWED_ORIGINS_CLIENTS=http://localhost:*
+      - SPRING_CLOUD_GATEWAY_SERVER_WEBFLUX_ROUTES_0_ID=sso
+      - SPRING_CLOUD_GATEWAY_SERVER_WEBFLUX_ROUTES_0_URI=http://keycloak:8100/
+      - SPRING_CLOUD_GATEWAY_SERVER_WEBFLUX_ROUTES_0_PREDICATES_0=Path=/api/sso/userinfo
+      - SPRING_CLOUD_GATEWAY_SERVER_WEBFLUX_ROUTES_0_FILTERS_0=RewritePath=/api/sso/userinfo, /auth/realms/local_realm/protocol/openid-connect/userinfo
+      - SPRING_CLOUD_GATEWAY_SERVER_WEBFLUX_ROUTES_1_ID=backend
+      - SPRING_CLOUD_GATEWAY_SERVER_WEBFLUX_ROUTES_1_URI=http://core-service:8000/
+      - SPRING_CLOUD_GATEWAY_SERVER_WEBFLUX_ROUTES_1_PREDICATES_0=Path=/api/backend/**
+      - SPRING_CLOUD_GATEWAY_SERVER_WEBFLUX_ROUTES_1_FILTERS_0=RewritePath=/api/backend/(?<urlsegments>.*), /api/$\{urlsegments}
+      - SPRING_CLOUD_GATEWAY_SERVER_WEBFLUX_ROUTES_2_ID=assistant
+      - SPRING_CLOUD_GATEWAY_SERVER_WEBFLUX_ROUTES_2_URI=http://assistant-service:8084/
+      - SPRING_CLOUD_GATEWAY_SERVER_WEBFLUX_ROUTES_2_PREDICATES_0=Path=/api/assistant/**, /api/user/**, /api/directory/**, /api/admin/**
+      - SPRING_CLOUD_GATEWAY_SERVER_WEBFLUX_ROUTES_3_ID=frontend
+      - SPRING_CLOUD_GATEWAY_SERVER_WEBFLUX_ROUTES_3_URI=http://frontend:8080/
+      - SPRING_CLOUD_GATEWAY_SERVER_WEBFLUX_ROUTES_3_PREDICATES_0=Path=/**
+      - SPRING_PROFILES_ACTIVE=hazelcast-local
+      - SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUERURI=http://keycloak:8100/auth/realms/local_realm
+      - SPRING_SECURITY_OAUTH2_CLIENT_PROVIDER_SSO_ISSUERURI=$${spring.security.oauth2.resourceserver.jwt.issuer-uri}
+      - SPRING_SECURITY_OAUTH2_CLIENT_REGISTRATION_SSO_PROVIDER=sso
+      - SPRING_SECURITY_OAUTH2_CLIENT_REGISTRATION_SSO_CLIENTID=mucgpt
+      - SPRING_SECURITY_OAUTH2_CLIENT_REGISTRATION_SSO_CLIENTSECRET=client_secret
+      - SPRING_SECURITY_OAUTH2_CLIENT_REGISTRATION_SSO_SCOPE=openid,profile,roles,email,mucgpt-core
+    #  - LOGGING_LEVEL_REACTOR_NETTY=INFO
+    #  - LOGGING_LEVEL_ORG_SPRINGFRAMEWORK_CLOUD_GATEWAY=TRACE
+    #  - SPRING_CLOUD_GATEWAY_HTTPCLIENT_WIRETAP=TRUE
+    #  - SPRING_CLOUD_GATEWAY_HTTPSERVER_WIRETAP=TRUE
+    networks:
+      - internal
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      <<: *healthcheck
+      test: ["CMD-SHELL", "curl http://localhost:8080/actuator/health/liveness"]
+    security_opt: *security_settings
+
+  ##############################
+  #    Application services    #
+  ##############################
+  core-service:
+    build:
+      context: ..
+      dockerfile: mucgpt-core-service/Dockerfile
+      args:
+        - HTTPS_PROXY=${HTTPS_PROXY}
+    env_file:
+      - ./.env
+    ports:
+      - "39146:8000"
+    networks:
+      - internal
+    healthcheck:
+      <<: *healthcheck
+      test: ["CMD-SHELL", "curl http://localhost:8000/api/health"]
+    environment:
+      - SSL_CERT_FILE=${SSL_CERT_FILE:-}
+      - LOG_LEVEL_ROOT=INFO
+      - LOG_LEVEL_DEV=INFO
+      - LOG_LEVEL_HTTPX=INFO
+      - LOG_LEVEL_HTTPCORE=INFO
+      - LOG_LEVEL_UVICORN_ERROR=INFO
+      - LOG_LEVEL_UVICORN_ACCESS=INFO
+      - LOG_LEVEL_MUCGPT_CORE=INFO
+      - LOG_LEVEL_MUCGPT_CORE_AGENT=INFO
+    depends_on:
+      core-migrations:
+        condition: service_completed_successfully
+      xberg-full:
+        condition: service_started
+      checkpoint-postgres:
+        condition: service_healthy
+    volumes:
+      - ${CA_BUNDLE_PATH:-./ca-bundle.crt}:${SSL_MOUNT_PATH:-/etc/pki/ca-trust/extracted/pem/ca-bundle.crt}:ro,Z
+      # Mount YAML configuration files (recommended over environment variables)
+      - ./core.config.yaml:/app/config.yaml:ro
+
+  core-migrations:
+    build:
+      context: ..
+      dockerfile: mucgpt-core-service/Dockerfile.migrations
+      args:
+        - HTTPS_PROXY=${HTTPS_PROXY}
+    depends_on:
+      checkpoint-postgres:
+        condition: service_healthy
+    env_file:
+      - ./.env
+    environment:
+      - MIGRATION_LOCK_TIMEOUT=0
+    networks:
+      - internal
+    restart: "no"
+    volumes:
+      - ./core.config.yaml:/app/config.yaml:ro
+
+  assistant-migrations:
+    build:
+      context: ..
+      dockerfile: mucgpt-assistant-service/Dockerfile.migrations
+      args:
+        - HTTPS_PROXY=${HTTPS_PROXY}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - ./.env
+    networks:
+      - internal
+    restart: "no" # Run once and exit
+    volumes:
+      # Mount YAML configuration file for database settings
+      - ./assistant.config.yaml:/app/config.yaml:ro
+
+  assistant-service:
+    build:
+      context: ..
+      dockerfile: mucgpt-assistant-service/Dockerfile
+      args:
+        - HTTPS_PROXY=${HTTPS_PROXY}
+    depends_on:
+      assistant-migrations:
+        condition: service_completed_successfully
+    env_file:
+      - ./.env
+    ports:
+      - "39147:8084"
+    networks:
+      - internal
+    environment:
+      - LOG_LEVEL_ROOT=INFO
+      - LOG_LEVEL_DEV=INFO
+      - LOG_LEVEL_HTTPX=INFO
+      - LOG_LEVEL_HTTPCORE=INFO
+      - LOG_LEVEL_UVICORN_ERROR=INFO
+      - LOG_LEVEL_UVICORN_ACCESS=INFO
+      - LOG_LEVEL_SYSTEM_ROUTER=INFO
+      - LOG_LEVEL_USERS_ROUTER=INFO
+      - LOG_LEVEL_ASSISTANTS_ROUTER=INFO
+      - LOG_LEVEL_ASSISTANT_REPO=INFO
+      - LOG_LEVEL_MUCGPT_ASSISTANT_SERVICE=INFO
+      - LOG_LEVEL_AUTH=INFO
+    healthcheck:
+      <<: *healthcheck
+      test: ["CMD-SHELL", "curl http://localhost:8084/api/health"]
+    volumes:
+      # Mount YAML configuration files (recommended over environment variables)
+      - ./assistant.config.yaml:/app/config.yaml:ro
+
+  frontend:
+    build:
+      context: ..
+      dockerfile: mucgpt-frontend/Dockerfile
+      args:
+        - HTTP_PROXY=${HTTP_PROXY:-}
+        - HTTPS_PROXY=${HTTPS_PROXY}
+        - NO_PROXY=${NO_PROXY:-}
+    ports:
+      - "8081:8080"
+    networks:
+      - internal
+
+  ##############################
+  #    MCP servers   #
+  ##############################
+
+  mcpdoc-server:
+    build:
+      context: ./mcpdoc-server
+      dockerfile: Dockerfile
+      args:
+        - HTTP_PROXY=${HTTP_PROXY:-}
+        - HTTPS_PROXY=${HTTPS_PROXY:-}
+    environment:
+      HTTP_PROXY: ${HTTP_PROXY:-}
+      http_proxy: ${HTTP_PROXY:-}
+      HTTPS_PROXY: ${HTTPS_PROXY:-}
+      https_proxy: ${HTTPS_PROXY:-}
+    command:
+      - mcpdoc
+      - --urls
+      - "KI in München:https://ki.muenchen.de/llms.txt"
+      - --transport
+      - sse
+      - --port
+      - "8088"
+      - --host
+      - 0.0.0.0
+    ports:
+      - "8088:8088"
+    networks:
+      - internal
+    restart: unless-stopped
+    healthcheck:
+      <<: *healthcheck
+      test: ["CMD-SHELL", "curl -f http://localhost:8088/sse || exit 1"]
+    security_opt: *security_settings
+
+  xberg-full:
+    image: ghcr.io/xberg-io/xberg:1.0.0-rc.17@sha256:0c18a6817ced0e38ae839c24256ea9573b6d044446c7d7d5ac1465d9dec822af
+    ports:
+      - "8086:8000"
+    environment:
+      - XBERG_CORS_ORIGINS=https://localhost
+      - XBERG_MAX_REQUEST_BODY_BYTES=104857600
+      - XBERG_MAX_MULTIPART_FIELD_BYTES=104857600
+      - RUST_LOG=info
+    volumes:
+      - cache-data:/app/.xberg
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "xberg", "--version"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 5s
+    networks:
+      - internal
+
+networks:
+  internal:
+
+volumes:
+  cache-data:
+  postgres-data:
+    driver_opts:
+      o: uid=999
+  checkpoint-postgres-data:
+    driver_opts:
+      o: uid=999

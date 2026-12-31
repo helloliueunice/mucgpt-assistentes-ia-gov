@@ -1,0 +1,25 @@
+# Example for any OpenAI-compatible gateway used by a Brazilian public body.
+# This covers LiteLLM, LocalAI, institutional gateways and commercial APIs that
+# implement /v1/chat/completions.
+#
+# Set the key in the environment, never in Git:
+#   MUCGPT_CORE_PROVIDERS__ORGAO_GATEWAY__API_KEY=...
+
+providers:
+  orgao_gateway:
+    type: "openai"
+    endpoint: "https://llm.exemplo.gov.br/v1"
+    api_version: ""
+
+models:
+  - provider: "orgao_gateway"
+    id: "modelo-institucional"
+    deployment: ""
+    model_info:
+      auto_enrich_from_model_info_endpoint: false
+      max_output_tokens: 8192
+      max_input_tokens: 128000
+      display_name: "Modelo institucional"
+      description: "Modelo servido pelo gateway compatível com OpenAI do órgão."
+      short_description: "Uso interno com controle institucional"
+      supports_reasoning: false

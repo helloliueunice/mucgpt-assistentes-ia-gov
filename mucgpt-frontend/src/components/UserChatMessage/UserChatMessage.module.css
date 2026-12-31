@@ -1,0 +1,72 @@
+.messageWrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    max-width: 100%;
+}
+
+.message {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacingVerticalXS);
+    padding: 0.9em 1.2em;
+    background: var(--app-user-message-background);
+    color: var(--colorNeutralForeground1);
+    border-radius: var(--app-radius-xxlarge) var(--app-radius-xxlarge) var(--app-radius-xsmall) var(--app-radius-xxlarge);
+    max-width: 100%; /* Ensure it doesn't overflow container */
+}
+
+.answerText {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: var(--fontSizeBase400);
+    line-height: var(--lineHeightBase400);
+    width: 100%; /* Use full width */
+}
+
+/* Collapsed previews show 4 lines (3 crisp + gentle fade on line 4); the toggle reveals the rest. */
+.collapsed {
+    max-height: calc(4 * var(--lineHeightBase400));
+    overflow: hidden;
+    mask-image: linear-gradient(to bottom, black 72%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, black 72%, transparent 100%);
+}
+
+.toggleContainer {
+    margin-inline-start: calc(-1 * var(--spacingHorizontalS));
+    margin-bottom: calc(-1 * var(--spacingVerticalXS));
+}
+
+.messageActions {
+    display: flex;
+    justify-content: flex-end;
+    min-height: 24px;
+    margin-top: 2px;
+    opacity: 0;
+    transition: opacity 0.15s ease-in-out;
+}
+
+.messageWrapper:hover .messageActions,
+.messageWrapper:focus-within .messageActions {
+    opacity: 1;
+}
+
+.rollbackButton {
+    min-width: 24px;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+}
+
+.answerText :where(p, ul, ol, blockquote) {
+    margin-block: 0.45em;
+}
+
+.answerText :where(p:first-child, ul:first-child, ol:first-child, blockquote:first-child) {
+    margin-top: 0;
+}
+
+.answerText :where(p:last-child, ul:last-child, ol:last-child, blockquote:last-child) {
+    margin-bottom: 0;
+}

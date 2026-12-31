@@ -1,0 +1,89 @@
+id: add users
+author: Default
+realm: local_realm
+changes:
+  - addUser:
+      name: demo-user
+      lastName: User
+      firstName: Demo
+      enabled: true
+      emailVerified: true
+      email: demo-user@example.org
+      attributes:
+        user_name:
+          - demo-user
+        user_id:
+          - demo-user-1
+        organization_unit:
+          - demo-team-a
+  - updateUserPassword:
+      name: demo-user
+      password: "mucgpt"
+  - addUser:
+      name: demo-team-a-user
+      lastName: Team
+      firstName: Alpha
+      enabled: true
+      emailVerified: true
+      email: demo-team-a@example.org
+      attributes:
+        user_name:
+          - demo-team-a-user
+        user_id:
+          - demo-user-2
+        organization_unit:
+          - demo-team-a
+  - updateUserPassword:
+      name: demo-team-a-user
+      password: "mucgpt"
+  - addUser:
+      name: demo-team-b-user
+      lastName: Team
+      firstName: Beta
+      enabled: true
+      emailVerified: true
+      email: demo-team-b@example.org
+      attributes:
+        user_name:
+          - demo-team-b-user
+        user_id:
+          - demo-user-3
+        organization_unit:
+          - demo-team-b
+  - updateUserPassword:
+      name: demo-team-b-user
+      password: "mucgpt"
+  - addUser:
+      name: demo-no-access-user
+      lastName: Access
+      firstName: No
+      enabled: true
+      emailVerified: true
+      email: demo-no-access@example.org
+      attributes:
+        user_name:
+          - demo-no-access-user
+        user_id:
+          - demo-user-4
+        organization_unit:
+          - demo-team-b
+  - updateUserPassword:
+      name: demo-no-access-user
+      password: "mucgpt"
+  - addUser:
+      name: demo-admin
+      lastName: Admin
+      firstName: Demo
+      enabled: true
+      emailVerified: true
+      email: demo-admin@example.org
+      attributes:
+        user_name:
+          - demo-admin
+        user_id:
+          - demo-user-5
+        organization_unit:
+          - demo-team-a
+  - updateUserPassword:
+      name: demo-admin
+      password: "mucgpt"

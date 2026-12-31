@@ -1,0 +1,72 @@
+{
+  "skills": {
+    "fastapi": {
+      "commit": "daed8bb9bb6b89cfff877aa7014fe82d6352add1",
+      "computedHash": "444555d7e48d591b31a658d8eab3037ca80653973de7b21c542e8eb6e8ca7aa5",
+      "skillPath": "fastapi/.agents/skills/fastapi/SKILL.md",
+      "source": "fastapi/fastapi",
+      "sourceType": "github"
+    },
+    "find-skills": {
+      "commit": "cf40f6eb937e8ec9212250622e95d59b276f6802",
+      "computedHash": "049631f8f56e3cab50f24a50e0f05aaa2ba8f0181e68e15b4566dad0e5c03883",
+      "skillPath": "skills/find-skills/SKILL.md",
+      "source": "vercel-labs/skills",
+      "sourceType": "github"
+    },
+    "hf-cli": {
+      "commit": "a36995947892afcd42e27f168c9d9962f54ff273",
+      "computedHash": "c5d7533b123b730031ed9cec124d0ab8d556e7d9565b38894e77524f3815632a",
+      "skillPath": "skills/hf-cli/SKILL.md",
+      "source": "huggingface/skills",
+      "sourceType": "github"
+    },
+    "langchain-fundamentals": {
+      "computedHash": "5413ea75355f6a2dc92a27c4a27287085a341f4310b76067341ea88ea0e53106",
+      "skillPath": "config/skills/langchain-fundamentals/SKILL.md",
+      "source": "langchain-ai/langchain-skills",
+      "sourceType": "github"
+    },
+    "langchain-middleware": {
+      "computedHash": "0366d74099e62c9ae43e80c851fe17931d18dc9ec4989684b8d11327f1033ac0",
+      "skillPath": "config/skills/langchain-middleware/SKILL.md",
+      "source": "langchain-ai/langchain-skills",
+      "sourceType": "github"
+    },
+    "langfuse": {
+      "commit": "e2b82c9d6b83520c1cba5476c98b3f9973f0d42d",
+      "computedHash": "013a646762880c93c3335fd25b82536662a39685fe95d756a2c4a875c487b9c2",
+      "skillPath": "skills/langfuse/SKILL.md",
+      "source": "langfuse/skills",
+      "sourceType": "github"
+    },
+    "langgraph-docs": {
+      "commit": "95a2d9a60dcfa8bda0c4d49cd4b3bd518ca1942e",
+      "computedHash": "41483e56f1a42890ea2e6938628f93e17d3c134bb11d60ca5be863d41d5c2674",
+      "skillPath": "libs/code/examples/skills/langgraph-docs/SKILL.md",
+      "source": "langchain-ai/deepagents",
+      "sourceType": "github"
+    },
+    "langgraph-fundamentals": {
+      "computedHash": "cefd329526f0611a50db7a1b440fdedbd25d0384928c5b0b6b4621735a39a184",
+      "skillPath": "config/skills/langgraph-fundamentals/SKILL.md",
+      "source": "langchain-ai/langchain-skills",
+      "sourceType": "github"
+    },
+    "transformers-js": {
+      "commit": "25910b3d0ba31a2ba102f901cdc9e008c278a69c",
+      "computedHash": "f553385521f08ecd3c46a0a6c6a4dd1047765fedc3ace249735f9f25f06fcdeb",
+      "skillPath": "skills/transformers-js/SKILL.md",
+      "source": "huggingface/skills",
+      "sourceType": "github"
+    },
+    "web-design-guidelines": {
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "computedHash": "5994e4cfd86144903d2ba750f862b9e36af15e3297aac983679e347b99f6cb71",
+      "skillPath": "skills/web-design-guidelines/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

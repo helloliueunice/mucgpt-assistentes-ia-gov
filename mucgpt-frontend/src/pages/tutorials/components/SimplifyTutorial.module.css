@@ -1,0 +1,228 @@
+.exampleContainer {
+    margin-bottom: 24px;
+}
+
+.buttonsContainer {
+    padding: 20px;
+    text-align: center;
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+.buttonsContainerSingle {
+    padding: 20px;
+    text-align: center;
+}
+
+.button {
+    padding: 12px 24px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.button:active {
+    transform: translateY(0);
+}
+
+.hideButton {
+    background: var(--colorNeutralBackground1);
+    color: var(--colorNeutralForeground1);
+    border: 1px solid var(--colorNeutralStroke1);
+}
+
+.hideButton:hover {
+    background: var(--colorNeutralBackground1);
+    border-color: var(--colorNeutralStroke1);
+}
+
+.showButton {
+    background: var(--colorBrandBackground);
+    color: var(--colorNeutralForegroundOnBrand);
+    border: none;
+}
+
+.showButton:hover {
+    background: var(--colorBrandBackground);
+}
+
+.tryButton {
+    background: var(--colorBrandBackground);
+    color: var(--colorNeutralForegroundOnBrand);
+    border: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.tryButton:hover {
+    background: var(--colorBrandBackground);
+}
+
+.tryButtonIcon {
+    font-size: 16px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .buttonsContainer {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .button {
+        width: 100%;
+        max-width: 280px;
+    }
+}
+
+@media (max-width: 480px) {
+    .buttonsContainer,
+    .buttonsContainerSingle {
+        padding: 16px;
+    }
+
+    .button {
+        padding: 14px 20px;
+        font-size: 16px;
+    }
+
+    .tryButtonIcon {
+        font-size: 18px;
+    }
+}
+
+/* Content Sections */
+.contentSection {
+    margin-bottom: 32px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--colorNeutralStroke1);
+}
+
+.contentSection:last-child {
+    border-bottom: none;
+}
+
+.sectionTitle {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.sectionIcon {
+    color: var(--colorNeutralForeground1);
+    flex-shrink: 0;
+    font-size: 20px;
+}
+
+.sectionTitleText {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--colorNeutralForeground1);
+}
+
+.sectionText {
+    line-height: 1.6;
+    margin-bottom: 16px;
+    color: var(--colorNeutralForeground1);
+}
+
+/* Highlight boxes */
+.highlightBox {
+    margin: 16px 0;
+    padding: 16px;
+    background: var(--colorNeutralBackground1);
+    border-left: 4px solid var(--colorBrandBackground);
+    border-radius: 0 8px 8px 0;
+}
+
+/* Feature grid */
+.featureGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    margin: 20px 0;
+}
+
+.featureCard {
+    padding: 20px;
+    background: var(--colorNeutralBackground1);
+    border: 1px solid var(--colorNeutralStroke1);
+    border-radius: 8px;
+    text-align: left;
+}
+
+.featureIcon {
+    color: var(--colorNeutralForeground1);
+    margin-bottom: 12px;
+    font-size: 24px;
+}
+
+.featureCard h4 {
+    margin: 0 0 8px 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--colorNeutralForeground1);
+}
+
+.featureCard p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--colorNeutralForeground1);
+}
+
+/* Tips container */
+.tipsContainer {
+    margin: 20px 0;
+}
+
+.tipItem {
+    margin-bottom: 16px;
+    padding: 16px;
+    background: var(--colorNeutralBackground1);
+    border: 1px solid var(--colorNeutralStroke1);
+    border-radius: 8px;
+}
+
+.tipItem strong {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--colorNeutralForeground1);
+}
+
+.tipItem p {
+    margin: 0;
+    line-height: 1.5;
+    color: var(--colorNeutralForeground1);
+}
+
+/* Conclusion box */
+.conclusionBox {
+    margin: 20px 0;
+    padding: 20px;
+    background: var(--colorNeutralBackground1);
+    border: 1px solid var(--colorNeutralStroke1);
+    border-radius: 8px;
+}
+
+.conclusionBox strong {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--colorNeutralForeground1);
+}
+
+.conclusionBox p {
+    margin: 0;
+    line-height: 1.5;
+    color: var(--colorNeutralForeground1);
+}

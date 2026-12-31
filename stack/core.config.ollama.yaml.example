@@ -1,0 +1,27 @@
+# Example core-service configuration for a local Ollama server.
+# Copy to core.config.yaml and adjust model ids to the models you pulled.
+# Ollama exposes an OpenAI-compatible API at http://host:11434/v1
+#
+# From the Compose stack, use host.docker.internal if Ollama runs on the host:
+#   endpoint: "http://host.docker.internal:11434/v1"
+# Keep secrets out of this file. For a local Ollama with no auth, a placeholder
+# key is enough; otherwise set MUCGPT_CORE_PROVIDERS__OLLAMA__API_KEY.
+
+providers:
+  ollama:
+    type: "openai"
+    endpoint: "http://host.docker.internal:11434/v1"
+    api_version: ""
+
+models:
+  - provider: "ollama"
+    id: "llama3.1"
+    deployment: ""
+    model_info:
+      auto_enrich_from_model_info_endpoint: false
+      max_output_tokens: 4096
+      max_input_tokens: 8192
+      display_name: "Llama 3.1 (Ollama local)"
+      description: "Modelo local auto-hospedado via Ollama, compatível com a API da OpenAI."
+      short_description: "Uso local, sem enviar dados a um provedor externo"
+      supports_reasoning: false

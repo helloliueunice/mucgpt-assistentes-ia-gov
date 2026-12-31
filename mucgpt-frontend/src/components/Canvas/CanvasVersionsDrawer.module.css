@@ -1,0 +1,197 @@
+.group {
+    margin-bottom: var(--spacingVerticalL);
+}
+
+.groupTitle {
+    font-size: var(--fontSizeBase400);
+    font-weight: var(--fontWeightSemibold);
+    line-height: var(--lineHeightBase400);
+    color: var(--colorNeutralForeground2);
+    margin: 0 0 var(--spacingVerticalS);
+}
+
+.empty {
+    color: var(--colorNeutralForeground3);
+}
+
+.revision {
+    border: 1px solid var(--colorNeutralStroke2);
+    border-radius: var(--borderRadiusMedium);
+    margin-bottom: var(--spacingVerticalS);
+    overflow: hidden;
+}
+
+.revisionHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--spacingHorizontalS);
+    padding: var(--spacingVerticalS) var(--spacingHorizontalS) 0;
+}
+
+.timestamp {
+    color: var(--colorNeutralForeground1);
+    font-variant-numeric: tabular-nums;
+}
+
+.source {
+    color: var(--colorNeutralForeground3);
+    font-size: var(--fontSizeBase300);
+}
+
+.preview {
+    margin: var(--spacingVerticalS);
+    padding: var(--spacingVerticalS) var(--spacingHorizontalS);
+    background-color: var(--colorNeutralBackground2);
+    border: 1px solid var(--colorNeutralStroke3);
+    border-radius: var(--borderRadiusMedium);
+    font-size: var(--fontSizeBase300);
+    line-height: var(--lineHeightBase300);
+    max-height: 140px;
+    overflow-y: auto;
+    overflow-wrap: break-word;
+}
+
+.preview :global(p) {
+    margin: 0 0 var(--spacingVerticalXXS);
+}
+
+/* Compact preview: every heading level flattens to one size, including the
+   agent-authored h4-h6 that share the h3 style in the editor. */
+.preview :global(h1),
+.preview :global(h2),
+.preview :global(h3),
+.preview :global(h4),
+.preview :global(h5),
+.preview :global(h6) {
+    font-size: var(--fontSizeBase300);
+    font-weight: var(--fontWeightSemibold);
+    margin: var(--spacingVerticalXXS) 0;
+}
+
+.preview :global(ul),
+.preview :global(ol) {
+    margin: 0 0 var(--spacingVerticalXXS);
+    padding-inline-start: var(--spacingHorizontalL);
+}
+
+.preview :global(table) {
+    border-collapse: collapse;
+    margin: var(--spacingVerticalXXS) 0;
+}
+
+.preview :global(th),
+.preview :global(td) {
+    border: 1px solid var(--colorNeutralStroke1);
+    padding: 0 var(--spacingHorizontalXXS);
+    text-align: start;
+}
+
+.revisionActions {
+    display: flex;
+    justify-content: flex-end;
+    padding: 0 var(--spacingHorizontalS) var(--spacingVerticalS);
+}
+
+.diffCaption {
+    margin: var(--spacingVerticalS) var(--spacingHorizontalS) 0;
+    color: var(--colorNeutralForeground3);
+    font-size: var(--fontSizeBase200);
+    line-height: var(--lineHeightBase200);
+}
+
+.diff {
+    margin: var(--spacingVerticalS);
+    padding: var(--spacingVerticalS) var(--spacingHorizontalS);
+    background-color: var(--colorNeutralBackground2);
+    border: 1px solid var(--colorNeutralStroke3);
+    border-radius: var(--borderRadiusMedium);
+    font-size: var(--fontSizeBase300);
+    line-height: var(--lineHeightBase300);
+    max-height: 140px;
+    overflow-y: auto;
+    overflow-wrap: break-word;
+}
+
+.diffEqual {
+    color: var(--colorNeutralForeground2);
+    white-space: pre-wrap;
+}
+
+/* Context entries of word-level changes: unchanged text plain, only the
+   marked word spans carry the insert/delete styling (review parity). */
+.diffContext {
+    white-space: pre-wrap;
+}
+
+.diffInsertion {
+    background-color: var(--colorStatusSuccessBackground2);
+    border-radius: var(--borderRadiusSmall);
+    white-space: pre-wrap;
+}
+
+/* Word-level ranges inside an otherwise unchanged context: quiet tint bands,
+   dotted underline instead of a full replacement so the unchanged text
+   around them remains readable. Same tokens as the review markup. */
+.diffWordInsertion {
+    background-color: var(--colorStatusSuccessBackground2);
+    border-bottom: 1px dotted var(--colorStatusSuccessForeground1);
+}
+
+.diffWordDeletion {
+    background-color: var(--colorNeutralBackground2);
+    color: var(--colorNeutralForeground1);
+    text-decoration: line-through;
+}
+
+.screenReaderOnly {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    user-select: none;
+    border: 0;
+}
+
+.diffDeletion {
+    background-color: var(--colorNeutralBackground2);
+    border-radius: var(--borderRadiusSmall);
+    color: var(--colorNeutralForeground1);
+    text-decoration: line-through;
+    white-space: pre-wrap;
+}
+
+/* Formatted fragment content inside diff entries. */
+.diff :global(p) {
+    margin: 0 0 var(--spacingVerticalXXS);
+}
+
+.diff :global(ul),
+.diff :global(ol) {
+    margin: var(--spacingVerticalXXS) 0;
+    padding-inline-start: var(--spacingHorizontalL);
+}
+
+.diff :global(table) {
+    border-collapse: collapse;
+    margin: var(--spacingVerticalXXS) 0;
+}
+
+.diff :global(th),
+.diff :global(td) {
+    border: 1px solid var(--colorNeutralStroke1);
+    padding: 0 var(--spacingHorizontalXXS);
+    text-align: start;
+}
+
+.diff :global(h1),
+.diff :global(h2),
+.diff :global(h3) {
+    font-size: var(--fontSizeBase300);
+    font-weight: var(--fontWeightSemibold);
+    margin: var(--spacingVerticalXXS) 0;
+}

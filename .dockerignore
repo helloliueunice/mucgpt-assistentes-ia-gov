@@ -1,0 +1,48 @@
+.git*
+/app/backend/static
+/app/frontend/dist
+**/*.pyc
+**/.venv/
+/tests
+/notebooks
+/infra
+*.ipynb
+**/node_modules
+.DS_Store
+/.agents/
+.azure
+.claude
+.coderabbit.yaml
+
+# Local caches and generated build output
+**/__pycache__/
+**/.pytest_cache/
+**/.ruff_cache/
+**/.coverage
+**/dist/
+**/build/
+
+# Never copy local secrets or credentials into the build context
+**/.env
+**/.env.*
+**/*.env
+**/*.pem
+**/*.key
+**/secrets/
+
+# Generated license notices (produced inside the build; never build input)
+THIRD_PARTY_LICENSES/
+
+# Not used by any docker build (local Playwright E2E suite)
+/e2e/
+
+# Inherited from the obsolete per-service ignore files (sources, caches and
+# editor data are never shipped; *.md is deliberately NOT ignored because
+# app/agent/prompt_pool/*.md is runtime data for the core service).
+**/tests/
+**/.vscode/
+**/.idea/
+**/*.secrets
+
+# Ignored per-service entries that exist in this checkout
+**/coverage/

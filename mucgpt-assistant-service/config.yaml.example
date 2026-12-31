@@ -1,0 +1,104 @@
+# Assistant Service Configuration
+# This file provides an example YAML configuration for the MUCGPT assistant service.
+# You can use this instead of environment variables.
+#
+# Priority order (highest to lowest):
+# 1. Environment variables (MUCGPT_ASSISTANT_* for top-level, MUCGPT_ASSISTANT_<SECTION>__<FIELD> for nested)
+# 2. YAML configuration file (this file, when named config.yaml)
+# 3. .env file
+#
+# YAML keys are lowercase. Legacy UPPERCASE YAML keys are ignored (legacy SSO
+# keys fail startup validation) - migrate
+# existing config files. Environment variable names stay UPPERCASE.
+#
+# SECURITY - secrets doctrine:
+# Do NOT store real secrets (passwords, API keys, tokens) in this file.
+# Config files are often mounted as ConfigMaps (leaking values into etcd) or get
+# committed to Git. Provide secrets via environment variables instead - they
+# always override YAML values (priority 1 above). Secret-bearing fields below are
+# commented out and name the matching environment variable.
+#
+# Nested env vars use __ (double underscore) as delimiter, e.g. MUCGPT_ASSISTANT_DB__HOST
+
+# Database settings (nested under db key)
+db:
+  host: "postgres"
+  port: 5432
+  name: "postgres"
+  user: "admin"
+  # Provide via environment variable MUCGPT_ASSISTANT_DB__PASSWORD instead of storing it here.
+  # password: "admin"
+  # Single pool for all assistant-service requests. pool_size connections stay
+  # open after use; max_overflow extra connections are opened on demand and
+  # closed after use. Keep the sum across replicas below the server's
+  # max_connections.
+  pool_size: 5
+  max_overflow: 5
+  # Seconds to wait for a pooled connection; exhausted waits return 429.
+  pool_timeout: 30.0
+  # schema: "myschema"  # Optional: restrict to a specific PostgreSQL schema (sets search_path)
+
+# Backend settings
+unauthorized_user_redirect_url: ""
+log_config: "app/logconf.yaml"
+# Optional: if true, assistant read endpoints repopulate missing owner cache fields from LDAP
+owner_cache_refresh_on_read: false
+# Optional: require server-side compliance verification before assistant create/update is accepted
+# Set to false for local setups without Redis-backed compliance cache.
+# Keep this aligned with MUCGPT_CORE_AI_ACT_COMPLIANCE_CHECK_ENABLED.
+compliance_require_verification: false
+# Optional: send high-risk results to the administrator/legal review queue.
+# When false, high-risk results are still persisted, but the assistant remains active.
+compliance_require_legal_review: true
+
+# SSO Settings (nested under sso key)
+sso:
+  role: "mucgpt-user"
+  admin_role: "mucgpt-admin"
+  user_id_claim: "user_id"
+  organization_unit_claim: "organization_unit"
+
+# Redis Settings (nested under redis key)
+redis:
+  host: "valkey"
+  port: 6379
+  username: "default"
+  # Provide via environment variable MUCGPT_ASSISTANT_REDIS__PASSWORD instead of storing it here.
+  # password: "password"
+
+# LDAP Settings (nested under ldap key)
+ldap:
+  enabled: false
+  host: "ldaps://ldap.example.org"
+  port: 636
+  use_ssl: true
+  start_tls: false
+  verify_ssl: true
+  ca_cert_file: null
+  bind_dn: "cn=mucgpt,ou=service-accounts,dc=example,dc=org"
+  # Provide via environment variable MUCGPT_ASSISTANT_LDAP__BIND_PASSWORD instead of storing it here.
+  # bind_password: "<bind-password>"
+  search_base: "dc=example,dc=org"
+  search_filter: "(objectClass=organizationalUnit)"
+  display_attribute: "ou"
+  shortname_attribute: "departmentCode"
+  parent_attribute: null
+  additional_attributes: ["departmentName", "departmentCode"]
+  required_attributes: ["departmentName", "departmentCode"]
+  ignored_ou_prefixes: ["_"]
+  ignored_ou_suffixes: ["-xxx"]
+  # Keep specific OUs even when they match ignored_ou_prefixes / ignored_ou_suffixes.
+  # Matching is done against the configured short-name attribute (case-insensitive).
+  # Example: keep OU "_Hidden" if its departmentCode is "DEPT-EXAMPLE".
+  ignored_ou_shortname_exceptions: ["DEPT-EXAMPLE"]
+  cache_ttl: 1209600 # 14 days in seconds
+  page_size: 500
+  # Dedicated user/person lookup settings (independent from OU filtering/required-attributes)
+  user_search_base: "dc=example,dc=org"
+  user_search_filter: "(objectClass=person)"
+  user_search_attributes: ["givenName", "sn", "mail", "userId", "organizationUnit"]
+  user_id_attribute: "userId"
+  user_given_name_attribute: "givenName"
+  user_surname_attribute: "sn"
+  user_mail_attribute: "mail"
+  user_organizational_unit_attribute: "organizationUnit"

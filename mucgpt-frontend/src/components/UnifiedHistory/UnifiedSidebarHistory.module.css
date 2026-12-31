@@ -1,0 +1,200 @@
+.root {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    gap: var(--spacingVerticalS);
+}
+
+.historyLabel {
+    flex: 0 0 auto;
+    /* Aligns with the chat titles and the navigation icons. */
+    padding: var(--spacingVerticalXXS) var(--spacingHorizontalMNudge) 0;
+    color: var(--colorNeutralForeground2);
+}
+
+.tabs {
+    flex: 0 0 auto;
+    display: flex;
+    justify-content: center;
+    min-width: 0;
+    width: 100%;
+}
+
+.assistantTab {
+    min-width: 0;
+    flex-shrink: 1;
+}
+
+.assistantTabLabel {
+    display: block;
+    max-width: 9rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.list {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: var(--spacingVerticalXXS);
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+}
+
+.loadingList {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--spacingVerticalXXS);
+    min-height: 0;
+    overflow: hidden;
+}
+
+.loadingRow {
+    display: flex;
+    align-items: center;
+    gap: var(--spacingHorizontalS);
+    height: var(--spacingVerticalXXXL);
+    min-width: 0;
+    padding: 0 var(--spacingHorizontalXS);
+    box-sizing: border-box;
+}
+
+.loadingName,
+.loadingNameShort {
+    height: var(--spacingVerticalS);
+}
+
+.loadingName {
+    width: min(100%, 12rem);
+    flex: 1 1 auto;
+}
+
+.loadingNameShort {
+    width: min(68%, 8rem);
+}
+
+.list:hover {
+    scrollbar-color: var(--colorNeutralStroke1) transparent;
+}
+
+.list::-webkit-scrollbar {
+    width: var(--spacingHorizontalS);
+}
+
+.list::-webkit-scrollbar-track {
+    background-color: transparent;
+}
+
+.list::-webkit-scrollbar-thumb {
+    background-color: transparent;
+    border-radius: var(--borderRadiusCircular);
+}
+
+.list:hover::-webkit-scrollbar-thumb {
+    background-color: var(--colorNeutralStroke1);
+}
+
+.row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.chatButton {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    text-align: left;
+}
+
+/* Fluent's Button root resets justify-content to center at equal specificity;
+   the extra ancestor class is needed to reliably win the cascade. */
+.row .chatButton {
+    justify-content: flex-start;
+    /* Starts chat titles on the same edge as the navigation icons; the button border counts towards it. */
+    padding-inline-start: calc(var(--spacingHorizontalMNudge) - var(--strokeWidthThin));
+}
+
+.chatButton[aria-current="page"] {
+    background-color: var(--colorSubtleBackgroundPressed);
+}
+
+.chatButtonContent {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    width: 100%;
+    /* Reserved space for the overlaid options button so text never renders under it,
+       whether or not the options button is currently visible. */
+    padding-right: calc(var(--spacingHorizontalXXXL) + var(--spacingHorizontalS));
+}
+
+.chatName {
+    display: block;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: var(--fontWeightRegular);
+}
+
+.pinnedIcon {
+    flex: 0 0 auto;
+    margin-right: var(--spacingHorizontalSNudge);
+}
+
+/* The options button lives inside the chat row's clickable area instead of taking up
+   its own layout track, so it overlays the chat button rather than pushing its text.
+   It's a DOM sibling of the chat Button, not nested inside it, so no interactive
+   control ends up nested inside another one. */
+.optionsSlot {
+    position: absolute;
+    top: 50%;
+    right: var(--spacingHorizontalXS);
+    transform: translateY(-50%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--durationFast) var(--curveDecelerateMid);
+}
+
+.row:hover .optionsSlot,
+.row.rowMenuOpen .optionsSlot,
+/* Reveals for keyboard-tab focus, but not for the focus a mouse click leaves behind
+   on the trigger after the menu closes - so clicking away hides it immediately
+   instead of needing an extra click elsewhere. */
+.optionsSlot:has(:focus-visible) {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.row:hover .pinnedIcon,
+.row.rowMenuOpen .pinnedIcon,
+.row:has(.optionsSlot :focus-visible) .pinnedIcon {
+    opacity: 0;
+}
+
+.menuPopover {
+    overflow: hidden;
+}
+
+.menuList {
+    padding: var(--spacingVerticalXS);
+}
+
+.emptyState {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 96px;
+    color: var(--colorNeutralForeground3);
+    text-align: center;
+}

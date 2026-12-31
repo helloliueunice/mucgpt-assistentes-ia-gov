@@ -1,0 +1,33 @@
+.advancedContent {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.compactField {
+    margin-bottom: 0;
+}
+
+.fieldDescription {
+    max-width: 72ch;
+    margin: -2px 0 12px 0;
+    color: var(--colorNeutralForeground2);
+    line-height: 1.4;
+}
+
+.fieldRow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 16px;
+}
+
+.fieldRowText {
+    flex: 1 1 280px;
+    min-width: 0;
+}
+
+.defaultModelDescription {
+    margin-bottom: 0;
+}

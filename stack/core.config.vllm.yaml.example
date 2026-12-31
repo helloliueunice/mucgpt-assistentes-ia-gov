@@ -1,0 +1,26 @@
+# Example core-service configuration for a local or self-hosted vLLM server.
+# vLLM exposes an OpenAI-compatible API, typically at http://host:8000/v1
+#
+# From the Compose stack, use host.docker.internal if vLLM runs on the host:
+#   endpoint: "http://host.docker.internal:8000/v1"
+# Provide the key via MUCGPT_CORE_PROVIDERS__VLLM__API_KEY. If the server has
+# no authentication, use a placeholder value in the environment.
+
+providers:
+  vllm:
+    type: "openai"
+    endpoint: "http://host.docker.internal:8000/v1"
+    api_version: ""
+
+models:
+  - provider: "vllm"
+    id: "Qwen/Qwen2.5-7B-Instruct"
+    deployment: ""
+    model_info:
+      auto_enrich_from_model_info_endpoint: false
+      max_output_tokens: 4096
+      max_input_tokens: 32768
+      display_name: "Qwen2.5 7B (vLLM)"
+      description: "Modelo auto-hospedado em vLLM, com API compatível com a OpenAI."
+      short_description: "Inferência local ou em infraestrutura própria"
+      supports_reasoning: false

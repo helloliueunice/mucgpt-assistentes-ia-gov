@@ -1,0 +1,175 @@
+.card {
+    position: relative;
+    min-height: 120px;
+    border: var(--strokeWidthThin) solid var(--colorNeutralStroke3);
+    transition:
+        transform 0.18s cubic-bezier(0.33, 1, 0.68, 1),
+        background-color 0.16s ease,
+        border-color 0.16s ease,
+        box-shadow 0.16s ease;
+}
+
+.card:hover {
+    border-color: var(--colorBrandBackground);
+    transform: translateY(-1px);
+}
+
+.card:hover .headerText {
+    color: var(--colorBrandBackground);
+}
+
+.card:active {
+    border-color: var(--colorNeutralStroke1Pressed);
+}
+
+/* An inset ring thickens the border visually without changing the box size,
+   so selecting a card does not shift its content. */
+.card[data-selected="true"] {
+    border-color: var(--colorBrandBackground);
+    box-shadow: inset 0 0 0 calc(var(--strokeWidthThick) - var(--strokeWidthThin)) var(--colorBrandBackground);
+}
+
+/* The primary action (title link/button) is stretched to cover the whole card via
+   ::after below, so mirror the card's focus ring on the card itself when that
+   action is focused - a plain button-sized outline would otherwise look lost. */
+.card:has(.primaryAction:focus-visible) {
+    outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2);
+    outline-offset: 2px;
+}
+
+.headerRow {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--spacingHorizontalS);
+}
+
+.headerTextWrapper {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+    font: inherit;
+}
+
+.headerText {
+    display: -webkit-box;
+    width: 100%;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    overflow-wrap: break-word;
+    transition: color 0.2s;
+}
+
+/* Resets the native <button>/<a> chrome so the primary action reads as the plain
+   title text; ::after stretches it over the whole card for a large click target. */
+.primaryAction {
+    padding: 0;
+    border: 0;
+    font: inherit;
+    color: inherit;
+    text-align: inherit;
+    text-decoration: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+.primaryAction::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+.visuallyHidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.badgeGroup {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--spacingHorizontalSNudge);
+    max-width: 45%;
+    flex-shrink: 0;
+}
+
+.headerBadge {
+    min-height: 20px;
+    align-self: flex-start;
+}
+
+.description {
+    margin-top: calc(-1 * var(--spacingVerticalXS));
+    font-size: var(--fontSizeBase200);
+    color: var(--colorNeutralForeground2);
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    overflow-wrap: break-word;
+}
+
+.description a {
+    position: relative;
+    z-index: 1;
+}
+
+.metadata {
+    margin-top: auto;
+    align-items: center;
+    padding-top: var(--spacingVerticalM);
+    color: var(--colorNeutralForeground2);
+    font-size: var(--fontSizeBase200);
+    line-height: var(--lineHeightBase200);
+}
+
+.metadataStart {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacingHorizontalXS);
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.metadataStart svg {
+    flex-shrink: 0;
+}
+
+.metadataStart > span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.metadataStart a {
+    color: inherit;
+}
+
+.metadataEnd {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacingHorizontalXS);
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card:hover {
+        transform: none;
+    }
+
+    .card,
+    .headerText {
+        transition: none;
+    }
+}

@@ -1,0 +1,19 @@
+.toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--spacingHorizontalXS);
+    padding: var(--spacingVerticalXS) var(--spacingHorizontalS);
+    background-color: var(--colorNeutralBackground1);
+    border-bottom: 1px solid var(--colorNeutralStroke2);
+}
+
+.divider {
+    align-self: stretch;
+    width: 1px;
+    background-color: var(--colorNeutralStroke2);
+}
+
+.spacer {
+    flex: 1;
+}
